@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reis door de Tijd - Geologische Tijdperken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reis door de Tijd</h1>
+        <p>Ontdek de fascinerende geschiedenis van de Aarde!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Hoofdpagina</a></li>
+            <li><a href="tijdlijn.html">Visuele Tijdlijn</a></li>
+            <li><a href="opgravingen.html">Opgravingen</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="timeline-container">
+            <div class="timeline">
+                <!-- Kenozoïcum -->
+                <div class="era" id="kenozoicum">
+                    <h2>Kenozoïcum</h2>
+                    <p class="era-time">66 miljoen jaar geleden tot nu</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🦁 🐘 🐒</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>Het tijdperk van de zoogdieren</h3>
+                            <p>Na het uitsterven van de dinosaurussen werden zoogdieren de belangrijkste dieren op aarde. In deze tijd ontstonden ook de eerste mensen! De wereld begon steeds meer te lijken op hoe we hem nu kennen, met vergelijkbare klimaten en landschappen.</p>
+                            <p>Het Kenozoïcum is onderverdeeld in verschillende perioden, waaronder het Paleogeen, Neogeen en Kwartair. Tijdens deze perioden ontwikkelden zich moderne ecosystemen en ontstonden de eerste mensachtigen.</p>
+                            <button class="info-button" data-era="kenozoicum">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mesozoïcum - Hoofdtijdperk -->
+                <div class="era era-main" id="mesozoicum">
+                    <h2>Mesozoïcum</h2>
+                    <p class="era-time">252-66 miljoen jaar geleden</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🦕 🦖 🦎</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>Het tijdperk van de dinosaurussen</h3>
+                            <p>Dit tijdperk wordt ook wel het "Dinosaurustijdperk" genoemd. De dinosaurussen heersten over de aarde gedurende miljoenen jaren! Het Mesozoïcum is onderverdeeld in drie belangrijke perioden: Trias, Jura en Krijt.</p>
+                            <p>Tijdens het Mesozoïcum begonnen de continenten uit elkaar te drijven en ontstond de Atlantische Oceaan. Het klimaat was over het algemeen warmer dan nu, zonder ijskappen op de polen.</p>
+                            <button class="info-button" data-era="mesozoicum">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Krijt (onderdeel van Mesozoïcum) -->
+                <div class="era era-sub" id="krijt">
+                    <h2>Krijt</h2>
+                    <p class="era-time">145-66 miljoen jaar geleden</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🦖 🌺 ☄️</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>De laatste periode van de dinosaurussen</h3>
+                            <p>Het Krijt was de laatste periode van het Mesozoïcum en eindigde met een grote meteorietinslag die leidde tot het uitsterven van de dinosaurussen. Tijdens deze periode bereikten dinosaurussen zoals de Tyrannosaurus Rex en Triceratops hun hoogtepunt.</p>
+                            <p>In het Krijt verschenen ook de eerste bloeiende planten en moderne insecten zoals bijen. De zeeën waren gevuld met grote zeereptielen zoals Mosasaurussen en Plesiosaurussen.</p>
+                            <button class="info-button" data-era="krijt">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jura (onderdeel van Mesozoïcum) -->
+                <div class="era era-sub" id="jura">
+                    <h2>Jura</h2>
+                    <p class="era-time">201-145 miljoen jaar geleden</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🦕 🌴 🌊</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>De tijd van de giganten</h3>
+                            <p>Het Jura was de middelste periode van het Mesozoïcum en staat bekend om de enorme sauropoden - de grootste landdieren die ooit hebben geleefd. Dinosaurussen zoals Diplodocus en Brachiosaurus konden wel 30 meter lang worden!</p>
+                            <p>Tijdens het Jura waren er uitgestrekte naaldbossen en varens. De eerste vogels, zoals Archaeopteryx, verschenen in deze periode. Het klimaat was warm en vochtig, perfect voor de groei van weelderige vegetatie.</p>
+                            <button class="info-button" data-era="jura">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trias (onderdeel van Mesozoïcum) -->
+                <div class="era era-sub" id="trias">
+                    <h2>Trias</h2>
+                    <p class="era-time">252-201 miljoen jaar geleden</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🦎 🌵 🏜️</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>Het begin van de dinosaurussen</h3>
+                            <p>Het Trias was de eerste periode van het Mesozoïcum en begon na de grootste massa-extinctie in de geschiedenis van de aarde. De eerste dinosaurussen verschenen in deze periode, maar waren nog klein en niet dominant.</p>
+                            <p>Tijdens het Trias waren alle continenten verenigd in één supercontinent genaamd Pangea. Het klimaat was heet en droog in het binnenland, met uitgestrekte woestijnen. De eerste zoogdierachtige reptielen ontwikkelden zich ook in deze periode.</p>
+                            <button class="info-button" data-era="trias">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paleozoïcum -->
+                <div class="era" id="paleozoicum">
+                    <h2>Paleozoïcum</h2>
+                    <p class="era-time">541-252 miljoen jaar geleden</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🐟 🦂 🌿</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>Het tijdperk van vroeg leven</h3>
+                            <p>Het Paleozoïcum duurde van 541 tot 252 miljoen jaar geleden en was de tijd waarin het leven zich van de oceaan naar het land verspreidde. Deze lange periode zag de ontwikkeling van de eerste gewervelde dieren en de kolonisatie van het land door planten en dieren.</p>
+                            <p>Tijdens het Paleozoïcum waren er verschillende ijstijden en warme perioden. De atmosfeer veranderde drastisch, met een toename van zuurstof die de evolutie van grotere dieren mogelijk maakte. Aan het einde van deze era vond de grootste massa-extinctie plaats, waarbij ongeveer 95% van alle mariene soorten uitstierf.</p>
+                            <button class="info-button" data-era="paleozoicum">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Precambrium -->
+                <div class="era era-ancient" id="precambrium">
+                    <h2>Precambrium</h2>
+                    <p class="era-time">4.600 miljoen - 541 miljoen jaar geleden</p>
+                    <div class="era-content">
+                        <div class="era-image-placeholder">
+                            <p>🦠 🌋 💧</p>
+                        </div>
+                        <div class="era-info">
+                            <h3>Het begin van de aarde en het leven</h3>
+                            <p>Het Precambrium is de langste periode in de geschiedenis van de aarde, die ongeveer 4 miljard jaar duurde. Tijdens deze enorme tijdspanne ontstond de aarde, vormden zich de eerste oceanen en continenten, en verscheen het eerste leven in de vorm van eencellige organismen.</p>
+                            <p>Aan het einde van het Precambrium, tijdens het Ediacarium, verschenen de eerste complexe meercellige organismen. De atmosfeer veranderde van een giftige mix van gassen naar een die zuurstof bevatte, wat essentieel was voor de latere ontwikkeling van complexer leven.</p>
+                            <button class="info-button" data-era="precambrium">Meer weten</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-panel">
+            <button id="quiz-button">Start Quiz</button>
+            <button id="facts-button">Leuke Weetjes</button>
+            <button id="sound-toggle">Geluid Aan</button>
+            <a href="tijdlijn.html" class="timeline-button">Visuele Tijdlijn</a>
+        </div>
+
+        <!-- Pop-up voor meer informatie -->
+        <div id="info-popup" class="popup">
+            <div class="popup-content">
+                <span class="close-button">&times;</span>
+                <h2 id="popup-title"></h2>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+
+        <!-- Pop-up voor quiz -->
+        <div id="quiz-popup" class="popup">
+            <div class="popup-content">
+                <span class="close-button">&times;</span>
+                <h2>Quiz Tijd!</h2>
+                <div id="quiz-container">
+                    <p id="quiz-question"></p>
+                    <div id="quiz-options"></div>
+                    <button id="submit-answer">Controleer Antwoord</button>
+                    <p id="quiz-result"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Gemaakt voor nieuwsgierige ontdekkers! 🦕</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 

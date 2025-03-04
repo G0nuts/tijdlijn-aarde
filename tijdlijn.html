@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geologische Tijdlijn - 4,6 Miljard Jaar Geschiedenis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specifieke stijlen voor de tijdlijn pagina */
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .visual-timeline {
+            position: relative;
+            margin: 3rem 0;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--ancient-color), var(--primary-color));
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        .timeline-scale {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+        
+        .scale-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            text-align: center;
+            color: var(--text-color);
+            font-weight: bold;
+        }
+        
+        .scale-marker::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -15px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 3px solid var(--tertiary-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        
+        .timeline-event {
+            position: relative;
+            margin: 6rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .event-content {
+            width: 45%;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        
+        .event-content:hover {
+            transform: scale(1.05);
+        }
+        
+        .event-left {
+            margin-right: auto;
+            border-right: 4px solid var(--tertiary-color);
+        }
+        
+        .event-right {
+            margin-left: auto;
+            border-left: 4px solid var(--tertiary-color);
+        }
+        
+        .event-content h3 {
+            color: var(--tertiary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-time {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .event-description {
+            line-height: 1.6;
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 150px;
+            background-color: #e0f0ff;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: var(--tertiary-color);
+            border: 2px dashed var(--tertiary-color);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .event-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .era-indicator {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin: 1rem 0;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+        
+        .back-button:hover {
+            transform: scale(1.1);
+            background-color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+            
+            .timeline-event {
+                flex-direction: column;
+                margin-left: 30px;
+            }
+            
+            .event-content {
+                width: 80%;
+                margin-left: 30px;
+            }
+            
+            .event-left, .event-right {
+                margin: 1rem 0;
+                border-left: 4px solid var(--tertiary-color);
+                border-right: none;
+            }
+            
+            .era-indicator {
+                left: 30px;
+                transform: none;
+            }
+            
+            .scale-marker {
+                left: 30px;
+                transform: none;
+                text-align: left;
+                padding-left: 30px;
+            }
+            
+            .scale-marker::before {
+                left: 0;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Geologische Tijdlijn</h1>
+        <p>4,6 Miljard Jaar Geschiedenis van de Aarde</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Hoofdpagina</a></li>
+            <li><a href="tijdlijn.html" class="active">Visuele Tijdlijn</a></li>
+        </ul>
+    </nav>
+    
+    <div class="timeline-container">
+        <a href="index.html" class="back-button">← Terug naar Hoofdpagina</a>
+        
+        <h2>De Geschiedenis van de Aarde in Beeld</h2>
+        <p>Deze tijdlijn toont de belangrijkste gebeurtenissen in de 4,6 miljard jaar geschiedenis van onze planeet. Scroll naar beneden om door de tijd te reizen, van het ontstaan van de aarde tot het heden.</p>
+        
+        <div class="visual-timeline">
+            <div class="timeline-line"></div>
+            
+            <!-- Tijdschaal markers -->
+            <div class="timeline-scale">
+                <div class="scale-marker" style="top: 0%;">4,6 miljard jaar geleden</div>
+                <div class="scale-marker" style="top: 12%;">4 miljard jaar geleden</div>
+                <div class="scale-marker" style="top: 25%;">3 miljard jaar geleden</div>
+                <div class="scale-marker" style="top: 38%;">2 miljard jaar geleden</div>
+                <div class="scale-marker" style="top: 51%;">1 miljard jaar geleden</div>
+                <div class="scale-marker" style="top: 64%;">500 miljoen jaar geleden</div>
+                <div class="scale-marker" style="top: 77%;">250 miljoen jaar geleden</div>
+                <div class="scale-marker" style="top: 90%;">65 miljoen jaar geleden</div>
+                <div class="scale-marker" style="top: 100%;">Heden</div>
+            </div>
+            
+            <!-- Tijdperk indicators -->
+            <div class="era-indicator" style="top: 5%;">Hadeïcum</div>
+            <div class="era-indicator" style="top: 20%;">Archeïcum</div>
+            <div class="era-indicator" style="top: 40%;">Proterozoïcum</div>
+            <div class="era-indicator" style="top: 60%;">Paleozoïcum</div>
+            <div class="era-indicator" style="top: 80%;">Mesozoïcum</div>
+            <div class="era-indicator" style="top: 95%;">Kenozoïcum</div>
+            
+            <!-- Gebeurtenissen -->
+            <div class="timeline-event">
+                <div class="event-content event-left" style="margin-top: 5%;">
+                    <h3>Vorming van de Aarde</h3>
+                    <div class="event-time">4,6 miljard jaar geleden</div>
+                    <div class="event-description">
+                        <p>De aarde ontstaat uit een schijf van gas en stof rond de jonge zon. In deze vroege fase is de planeet een gloeiende bol van gesmolten gesteente.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #ff6b35; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🌋</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-right" style="margin-top: 10%;">
+                    <h3>Vorming van de Maan</h3>
+                    <div class="event-time">4,5 miljard jaar geleden</div>
+                    <div class="event-description">
+                        <p>Een object ter grootte van Mars botst met de jonge aarde. Het puin dat hierbij vrijkomt, vormt uiteindelijk onze maan.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #343a40; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🌒</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-left" style="margin-top: 15%;">
+                    <h3>Eerste Oceanen</h3>
+                    <div class="event-time">4,4 miljard jaar geleden</div>
+                    <div class="event-description">
+                        <p>De aarde koelt af en waterdamp condenseert tot de eerste oceanen. De oudste bekende gesteenten op aarde dateren uit deze periode.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #0077b6; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🌊</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-right" style="margin-top: 25%;">
+                    <h3>Eerste Leven</h3>
+                    <div class="event-time">3,5 miljard jaar geleden</div>
+                    <div class="event-description">
+                        <p>De eerste eencellige organismen verschijnen in de oceanen. Deze primitieve bacteriën kunnen overleven in de zuurstofloze atmosfeer.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #38b000; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🦠</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-left" style="margin-top: 35%;">
+                    <h3>Grote Zuurstofcatastrofe</h3>
+                    <div class="event-time">2,4 miljard jaar geleden</div>
+                    <div class="event-description">
+                        <p>Cyanobacteriën produceren zuurstof door fotosynthese, wat leidt tot een dramatische verandering in de atmosfeer en een massa-extinctie van anaerobe organismen.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #90e0ef; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">💨</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-right" style="margin-top: 45%;">
+                    <h3>Eerste Meercellige Organismen</h3>
+                    <div class="event-time">1,5 miljard jaar geleden</div>
+                    <div class="event-description">
+                        <p>Complexere levensvormen ontwikkelen zich wanneer cellen beginnen samen te werken en gespecialiseerde functies krijgen.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #588157; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🧫</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-left" style="margin-top: 55%;">
+                    <h3>Cambrische Explosie</h3>
+                    <div class="event-time">541 miljoen jaar geleden</div>
+                    <div class="event-description">
+                        <p>Een snelle diversificatie van complexe diersoorten vindt plaats. Bijna alle moderne diergroepen verschijnen in deze periode.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #219ebc; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🐚</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-right" style="margin-top: 65%;">
+                    <h3>Planten Koloniseren het Land</h3>
+                    <div class="event-time">470 miljoen jaar geleden</div>
+                    <div class="event-description">
+                        <p>De eerste planten passen zich aan om op het land te leven, wat leidt tot de vorming van de eerste bossen en drastisch verandert hoe de aarde eruitziet.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #2b9348; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🌿</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-left" style="margin-top: 75%;">
+                    <h3>Opkomst van de Dinosaurussen</h3>
+                    <div class="event-time">230 miljoen jaar geleden</div>
+                    <div class="event-description">
+                        <p>Na de Perm-Trias massa-extinctie worden dinosaurussen de dominante landdieren en heersen ze over de aarde voor meer dan 160 miljoen jaar.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #6a994e; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">🦕</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-right" style="margin-top: 85%;">
+                    <h3>Uitsterven van de Dinosaurussen</h3>
+                    <div class="event-time">66 miljoen jaar geleden</div>
+                    <div class="event-description">
+                        <p>Een meteorietinslag veroorzaakt een wereldwijde catastrofe die leidt tot het uitsterven van alle niet-vogeldinosaurussen en veel andere soorten.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #d62828; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">☄️</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-event">
+                <div class="event-content event-left" style="margin-top: 95%;">
+                    <h3>Opkomst van de Mensheid</h3>
+                    <div class="event-time">300.000 jaar geleden</div>
+                    <div class="event-description">
+                        <p>Homo sapiens evolueert in Afrika en verspreidt zich uiteindelijk over de hele wereld, waarbij ze complexe samenlevingen en technologieën ontwikkelen.</p>
+                    </div>
+                    <div class="event-image">
+                        <div style="background-color: #bc6c25; color: white; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 3rem;">👨‍👩‍👧‍👦</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Geologische Tijdlijn App | Ontworpen voor educatieve doeleinden</p>
+    </footer>
+    
+    <script>
+        // Animatie voor de tijdlijn-items
+        document.addEventListener('DOMContentLoaded', function() {
+            const timelineEvents = document.querySelectorAll('.event-content');
+            
+            // Voeg hover effecten toe
+            timelineEvents.forEach(event => {
+                event.addEventListener('mouseenter', () => {
+                    event.style.transform = 'scale(1.05)';
+                });
+                
+                event.addEventListener('mouseleave', () => {
+                    event.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Scroll animatie
+            function checkScroll() {
+                const triggerBottom = window.innerHeight * 0.8;
+                
+                timelineEvents.forEach(event => {
+                    const eventTop = event.getBoundingClientRect().top;
+                    
+                    if (eventTop < triggerBottom) {
+                        event.style.opacity = '1';
+                        event.style.transform = 'translateY(0)';
+                    } else {
+                        event.style.opacity = '0';
+                        event.style.transform = 'translateY(50px)';
+                    }
+                });
+            }
+            
+            // Initiële stijlen voor animatie
+            timelineEvents.forEach(event => {
+                event.style.opacity = '0';
+                event.style.transform = 'translateY(50px)';
+                event.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Controleer scroll positie
+            window.addEventListener('scroll', checkScroll);
+            
+            // Controleer ook bij laden van de pagina
+            checkScroll();
+        });
+    </script>
+</body>
+</html> 
