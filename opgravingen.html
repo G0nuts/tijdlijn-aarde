@@ -3,766 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtuele Opgravingen - Geologische App</title>
+    <title>Virtuele Aardlagen-Opgraving — Stratigrafie &amp; Fossielen</title>
+    <meta name="description" content="Graaf verticaal door vijf aardlagen, ontdek de K-Pg meteoriet-aslaag, gebruik hamer, schep, borstel en grondradar en onderzoek jouw fossielen in het lab.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d5c63'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🦕%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
-    <style>
-        /* Specifieke stijlen voor de opgravingen pagina */
-        .excavation-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        .game-area {
-            background-color: #f5f0e6;
-            border-radius: 15px;
-            padding: 2rem;
-            margin: 2rem 0;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-            position: relative;
-        }
-        
-        .excavation-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
-            margin: 2rem 0;
-        }
-        
-        .dig-site {
-            aspect-ratio: 1/1;
-            background-color: #c2b280;
-            border-radius: 8px;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-        
-        .dig-site:hover {
-            transform: scale(1.05);
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .dig-site.revealed {
-            background-color: #e6d7bf;
-        }
-        
-        .fossil {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2.5rem;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-        }
-        
-        .dig-site.revealed .fossil {
-            opacity: 1;
-        }
-        
-        .game-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        
-        .game-button {
-            background-color: var(--tertiary-color);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-            font-weight: bold;
-        }
-        
-        .game-button:hover {
-            transform: scale(1.1);
-            background-color: var(--primary-color);
-        }
-        
-        .game-info {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        
-        .game-info h3 {
-            color: var(--tertiary-color);
-            margin-bottom: 1rem;
-        }
-        
-        .game-stats {
-            display: flex;
-            justify-content: space-around;
-            margin: 1.5rem 0;
-            font-size: 1.2rem;
-        }
-        
-        .stat {
-            text-align: center;
-            padding: 1rem;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-            min-width: 120px;
-        }
-        
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--tertiary-color);
-            margin-top: 0.5rem;
-        }
-        
-        .discovery-panel {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-top: 2rem;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            display: none;
-        }
-        
-        .discovery-panel.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-        
-        .discovery-image {
-            width: 100%;
-            height: 200px;
-            background-color: #e0f0ff;
-            border-radius: 8px;
-            margin: 1rem 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 4rem;
-        }
-        
-        .tools-panel {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-        
-        .tool {
-            padding: 0.8rem 1.2rem;
-            background-color: #f8f9fa;
-            border: 2px solid #dee2e6;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-        
-        .tool:hover {
-            transform: translateY(-5px);
-            border-color: var(--tertiary-color);
-        }
-        
-        .tool.active {
-            background-color: #e6f2ff;
-            border-color: var(--tertiary-color);
-        }
-        
-        .tool-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .difficulty-selector {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-        
-        .difficulty-option {
-            padding: 0.8rem 1.5rem;
-            background-color: #f8f9fa;
-            border: 2px solid #dee2e6;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        
-        .difficulty-option:hover {
-            transform: scale(1.05);
-        }
-        
-        .difficulty-option.active {
-            background-color: var(--tertiary-color);
-            color: white;
-            border-color: var(--tertiary-color);
-        }
-        
-        .back-button {
-            display: inline-block;
-            margin: 1rem 0;
-            background-color: var(--secondary-color);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: transform 0.2s ease;
-        }
-        
-        .back-button:hover {
-            transform: scale(1.1);
-            background-color: var(--primary-color);
-        }
-        
-        .progress-bar {
-            width: 100%;
-            height: 20px;
-            background-color: #e9ecef;
-            border-radius: 10px;
-            margin: 1.5rem 0;
-            overflow: hidden;
-        }
-        
-        .progress {
-            height: 100%;
-            background-color: var(--tertiary-color);
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        .bounce {
-            animation: bounce 0.5s ease;
-        }
-        
-        @media (max-width: 768px) {
-            .excavation-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            
-            .game-stats {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .tools-panel {
-                flex-wrap: wrap;
-            }
-        }
-    </style>
 </head>
 <body>
-    <header>
-        <h1>Virtuele Opgravingen</h1>
-        <p>Ontdek fossielen en artefacten als een echte paleontoloog!</p>
-    </header>
-    
-    <nav>
-        <ul>
-            <li><a href="index.html">Hoofdpagina</a></li>
-            <li><a href="tijdlijn.html">Visuele Tijdlijn</a></li>
-            <li><a href="opgravingen.html" class="active">Opgravingen</a></li>
-        </ul>
-    </nav>
-    
-    <div class="excavation-container">
-        <a href="index.html" class="back-button">← Terug naar Hoofdpagina</a>
-        
-        <div class="game-info">
-            <h3>Welkom bij de Virtuele Opgravingen!</h3>
-            <p>Kruip in de huid van een paleontoloog en graaf naar fossielen en artefacten uit verschillende tijdperken. Kies je gereedschap, selecteer een moeilijkheidsgraad en begin met graven!</p>
-            
-            <div class="tools-panel">
-                <div class="tool active" data-tool="brush">
-                    <div class="tool-icon">🧹</div>
-                    <span>Borstel</span>
+    <nav id="app-nav" class="site-nav" aria-label="Hoofdnavigatie"></nav>
+
+    <main class="page-container">
+        <section class="expedition-bar" aria-label="Gereedschap en expeditie status">
+            <div class="tools-row" role="radiogroup" aria-label="Kies gereedschap">
+                <button type="button" class="tool-btn active" data-tool="shovel" title="Voor zacht zand (Laag 1)">
+                    ⛏️ Schep <kbd class="keycap">1</kbd>
+                </button>
+                <button type="button" class="tool-btn" data-tool="hammer" title="Breekt hard gesteente (Laag 2-5)">
+                    🔨 Hamer <kbd class="keycap">2</kbd>
+                </button>
+                <button type="button" class="tool-btn" data-tool="brush" title="Maakt blootgelegde fossielen veilig schoon">
+                    🧹 Borstel <kbd class="keycap">3</kbd>
+                </button>
+                <button type="button" class="tool-btn" data-tool="scanner" title="Scant 3x3 vak op verborgen fossielen">
+                    🔍 Radar (<span id="scanner-sub">6</span>) <kbd class="keycap">4</kbd>
+                </button>
+            </div>
+
+            <div class="expedition-inline-controls">
+                <div class="inline-hud-pills" aria-label="Expeditie tellers">
+                    <span class="inline-hud-pill" title="Fossielen gedetermineerd">🦴 <strong id="hud-found">0 / 6</strong></span>
+                    <span class="inline-hud-pill" title="Expeditie-energie of resterende tijd"><span id="hud-energy-label">⚡</span> <strong id="hud-energy">48</strong></span>
+                    <span class="inline-hud-pill" title="Score">⭐ <strong id="hud-score">0</strong></span>
                 </div>
-                <div class="tool" data-tool="shovel">
-                    <div class="tool-icon">⛏️</div>
-                    <span>Schep</span>
-                </div>
-                <div class="tool" data-tool="hammer">
-                    <div class="tool-icon">🔨</div>
-                    <span>Hamer</span>
-                </div>
-                <div class="tool" data-tool="scanner">
-                    <div class="tool-icon">🔍</div>
-                    <span>Scanner</span>
+
+                <select id="difficulty-select" class="diff-select" aria-label="Moeilijkheidsgraad">
+                    <option value="easy" selected>Makkelijk</option>
+                    <option value="medium">Normaal</option>
+                    <option value="hard">Expert</option>
+                </select>
+
+                <label class="timer-check-label" title="Pauzeert automatisch tijdens lezen in het lab">
+                    <input type="checkbox" id="timer-mode-toggle"> ⏱️ Tijd
+                </label>
+
+                <button type="button" class="btn-accent btn-small" id="new-expedition-btn">🔄 Nieuw</button>
+            </div>
+        </section>
+
+        <section class="excavation-layout">
+            <div>
+                <div class="strata-stack" id="strata-stack" aria-label="Verticale aardlagen dwarsdoorsnede"></div>
+
+                <div class="mini-finds-strip">
+                    <h3 style="font-size:1.02rem; margin-bottom:0.2rem;">🗺️ Mini-Tijdlijn van jouw opgegraven vondsten</h3>
+                    <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0;">
+                        Elke vondst die je schoonborstelt én goed plaatst in de tijd komt hieronder van oud naar nieuw te staan.
+                    </p>
+                    <div id="mini-finds-grid" class="mini-finds-grid">
+                        <p style="color:var(--text-muted); font-style:italic;">Nog geen fossielen gedetermineerd in deze ronde — pak je gereedschap en graaf!</p>
+                    </div>
                 </div>
             </div>
-            
-            <div class="difficulty-selector">
-                <div class="difficulty-option active" data-difficulty="easy">Makkelijk</div>
-                <div class="difficulty-option" data-difficulty="medium">Gemiddeld</div>
-                <div class="difficulty-option" data-difficulty="hard">Moeilijk</div>
-            </div>
-        </div>
-        
-        <div class="game-area">
-            <div class="game-controls">
-                <button class="game-button" id="start-game">Start Opgraving</button>
-                <button class="game-button" id="reset-game">Reset Opgraving</button>
-            </div>
-            
-            <div class="game-stats">
-                <div class="stat">
-                    <span>Gevonden</span>
-                    <div class="stat-value" id="found-count">0</div>
-                </div>
-                <div class="stat">
-                    <span>Resterende Tijd</span>
-                    <div class="stat-value" id="time-left">60</div>
-                </div>
-                <div class="stat">
-                    <span>Score</span>
-                    <div class="stat-value" id="score">0</div>
-                </div>
-            </div>
-            
-            <div class="progress-bar">
-                <div class="progress" id="progress-bar"></div>
-            </div>
-            
-            <div class="excavation-grid" id="excavation-grid">
-                <!-- Grid wordt dynamisch gegenereerd door JavaScript -->
-            </div>
-            
-            <div class="discovery-panel" id="discovery-panel">
-                <h3>Nieuwe Ontdekking!</h3>
-                <div class="discovery-image" id="discovery-image">🦴</div>
-                <h4 id="discovery-name">Dinosaurus Bot</h4>
-                <p id="discovery-description">Je hebt een fossiel van een dinosaurus bot gevonden uit het Krijt tijdperk!</p>
-                <p><strong>Tijdperk:</strong> <span id="discovery-era">Mesozoïcum</span></p>
-                <p><strong>Ouderdom:</strong> <span id="discovery-age">100 miljoen jaar</span></p>
-                <button class="game-button" id="continue-digging">Doorgaan met Graven</button>
+
+            <aside class="lab-panel" id="lab-panel" aria-live="polite">
+                <h3>🔬 Fossiel-Detective Lab</h3>
+                <p id="lab-status" style="color:var(--text-muted); margin-bottom:0.55rem; font-size:0.9rem;">
+                    Kies gereedschap (of druk 1–4) en klik op een aardlaag! Tip: klik ook eens op de donkere aslaag onder Laag 1.
+                </p>
+                <div id="lab-body"></div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Expeditie samenvatting modal -->
+    <div id="excavation-summary-modal" class="popup" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+        <div class="popup-content">
+            <button type="button" class="close-button" id="close-summary-btn" aria-label="Sluit resultaat">&times;</button>
+            <h2 id="summary-title">🏆 Expeditie Voltooid!</h2>
+            <div id="summary-body" style="margin:1rem 0;"></div>
+            <div class="home-actions">
+                <button type="button" class="btn-accent" id="summary-restart-btn">⛏️ Speel nog een opgraving</button>
+                <button type="button" class="btn-primary" id="summary-veldboek-btn">📓 Bekijk mijn Veldboek</button>
             </div>
         </div>
     </div>
-    
-    <footer>
-        <p>© 2023 Geologische Tijdlijn App | Ontworpen voor educatieve doeleinden</p>
-    </footer>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Elementen selecteren
-            const excavationGrid = document.getElementById('excavation-grid');
-            const startGameBtn = document.getElementById('start-game');
-            const resetGameBtn = document.getElementById('reset-game');
-            const foundCount = document.getElementById('found-count');
-            const timeLeft = document.getElementById('time-left');
-            const scoreDisplay = document.getElementById('score');
-            const progressBar = document.getElementById('progress-bar');
-            const discoveryPanel = document.getElementById('discovery-panel');
-            const discoveryImage = document.getElementById('discovery-image');
-            const discoveryName = document.getElementById('discovery-name');
-            const discoveryDescription = document.getElementById('discovery-description');
-            const discoveryEra = document.getElementById('discovery-era');
-            const discoveryAge = document.getElementById('discovery-age');
-            const continueDiggingBtn = document.getElementById('continue-digging');
-            const tools = document.querySelectorAll('.tool');
-            const difficultyOptions = document.querySelectorAll('.difficulty-option');
-            
-            // Spelvariabelen
-            let gameActive = false;
-            let timer;
-            let timeRemaining = 60;
-            let score = 0;
-            let found = 0;
-            let totalFossils = 0;
-            let currentTool = 'brush';
-            let difficulty = 'easy';
-            let gridSize = 5; // 5x5 grid standaard
-            
-            // Fossiel database
-            const fossils = [
-                {
-                    name: "Tyrannosaurus Rex Tand",
-                    description: "Een scherpe tand van een van de meest gevreesde roofdieren uit de geschiedenis.",
-                    era: "Mesozoïcum - Krijt",
-                    age: "68 miljoen jaar",
-                    icon: "🦖",
-                    points: 50
-                },
-                {
-                    name: "Trilobiet",
-                    description: "Een perfect bewaard gebleven trilobiet, een van de eerste complexe dieren op aarde.",
-                    era: "Paleozoïcum - Cambrium",
-                    age: "520 miljoen jaar",
-                    icon: "🐚",
-                    points: 30
-                },
-                {
-                    name: "Mammoet Slagtand",
-                    description: "Een enorme slagtand van een wolharige mammoet uit de ijstijd.",
-                    era: "Kenozoïcum - Pleistoceen",
-                    age: "1 miljoen jaar",
-                    icon: "🦣",
-                    points: 40
-                },
-                {
-                    name: "Ammoniet",
-                    description: "Een spiraalvormig schelpdier dat veel voorkwam in de oude oceanen.",
-                    era: "Mesozoïcum - Jura",
-                    age: "150 miljoen jaar",
-                    icon: "🐚",
-                    points: 20
-                },
-                {
-                    name: "Pterosaurus Vleugel",
-                    description: "Een gefossiliseerd deel van een pterosaurus vleugel, een vliegend reptiel.",
-                    era: "Mesozoïcum - Krijt",
-                    age: "100 miljoen jaar",
-                    icon: "🦅",
-                    points: 45
-                },
-                {
-                    name: "Brachiosaurus Wervel",
-                    description: "Een enorme wervel van een van de grootste dinosaurussen ooit.",
-                    era: "Mesozoïcum - Jura",
-                    age: "154 miljoen jaar",
-                    icon: "🦕",
-                    points: 35
-                },
-                {
-                    name: "Prehistorische Plant",
-                    description: "Een afdruk van een prehistorische varen in steen.",
-                    era: "Paleozoïcum - Carboon",
-                    age: "300 miljoen jaar",
-                    icon: "🌿",
-                    points: 15
-                },
-                {
-                    name: "Sabeltandtijger Schedel",
-                    description: "Een goed bewaarde schedel van een sabeltandtijger met indrukwekkende hoektanden.",
-                    era: "Kenozoïcum - Pleistoceen",
-                    age: "2 miljoen jaar",
-                    icon: "🐯",
-                    points: 55
-                },
-                {
-                    name: "Mosasaurus Tand",
-                    description: "Een tand van een mosasaurus, een enorm zeemonster uit de tijd van de dinosaurussen.",
-                    era: "Mesozoïcum - Krijt",
-                    age: "70 miljoen jaar",
-                    icon: "🦈",
-                    points: 40
-                },
-                {
-                    name: "Prehistorische Insect in Barnsteen",
-                    description: "Een perfect bewaard gebleven insect in barnsteen.",
-                    era: "Kenozoïcum - Eoceen",
-                    age: "40 miljoen jaar",
-                    icon: "🐜",
-                    points: 25
-                }
-            ];
-            
-            // Tool selectie
-            tools.forEach(tool => {
-                tool.addEventListener('click', function() {
-                    tools.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    currentTool = this.dataset.tool;
-                });
-            });
-            
-            // Moeilijkheidsgraad selectie
-            difficultyOptions.forEach(option => {
-                option.addEventListener('click', function() {
-                    difficultyOptions.forEach(o => o.classList.remove('active'));
-                    this.classList.add('active');
-                    difficulty = this.dataset.difficulty;
-                    
-                    // Pas spelparameters aan op basis van moeilijkheidsgraad
-                    if (difficulty === 'easy') {
-                        timeRemaining = 60;
-                        gridSize = 5;
-                    } else if (difficulty === 'medium') {
-                        timeRemaining = 45;
-                        gridSize = 6;
-                    } else if (difficulty === 'hard') {
-                        timeRemaining = 30;
-                        gridSize = 7;
-                    }
-                    
-                    timeLeft.textContent = timeRemaining;
-                });
-            });
-            
-            // Start spel
-            startGameBtn.addEventListener('click', function() {
-                if (!gameActive) {
-                    initializeGame();
-                    gameActive = true;
-                    startTimer();
-                    this.textContent = 'Spel Bezig...';
-                    this.disabled = true;
-                }
-            });
-            
-            // Reset spel
-            resetGameBtn.addEventListener('click', function() {
-                resetGame();
-            });
-            
-            // Doorgaan na ontdekking
-            continueDiggingBtn.addEventListener('click', function() {
-                discoveryPanel.classList.remove('active');
-            });
-            
-            // Initialiseer het speelveld
-            function initializeGame() {
-                excavationGrid.innerHTML = '';
-                score = 0;
-                found = 0;
-                scoreDisplay.textContent = score;
-                foundCount.textContent = found;
-                
-                // Maak grid op basis van moeilijkheidsgraad
-                excavationGrid.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
-                
-                // Bepaal aantal fossielen op basis van moeilijkheidsgraad
-                let fossilCount;
-                if (difficulty === 'easy') {
-                    fossilCount = 5;
-                } else if (difficulty === 'medium') {
-                    fossilCount = 7;
-                } else {
-                    fossilCount = 9;
-                }
-                
-                totalFossils = fossilCount;
-                
-                // Maak een array met alle mogelijke posities
-                const totalCells = gridSize * gridSize;
-                const positions = Array.from({ length: totalCells }, (_, i) => i);
-                
-                // Kies willekeurige posities voor fossielen
-                const fossilPositions = [];
-                for (let i = 0; i < fossilCount; i++) {
-                    const randomIndex = Math.floor(Math.random() * positions.length);
-                    fossilPositions.push(positions[randomIndex]);
-                    positions.splice(randomIndex, 1);
-                }
-                
-                // Maak grid cellen
-                for (let i = 0; i < totalCells; i++) {
-                    const digSite = document.createElement('div');
-                    digSite.className = 'dig-site';
-                    
-                    // Als deze positie een fossiel bevat
-                    if (fossilPositions.includes(i)) {
-                        // Kies een willekeurig fossiel
-                        const randomFossil = fossils[Math.floor(Math.random() * fossils.length)];
-                        
-                        const fossil = document.createElement('div');
-                        fossil.className = 'fossil';
-                        fossil.textContent = randomFossil.icon;
-                        fossil.dataset.name = randomFossil.name;
-                        fossil.dataset.description = randomFossil.description;
-                        fossil.dataset.era = randomFossil.era;
-                        fossil.dataset.age = randomFossil.age;
-                        fossil.dataset.points = randomFossil.points;
-                        
-                        digSite.appendChild(fossil);
-                        digSite.dataset.hasFossil = 'true';
-                    } else {
-                        digSite.dataset.hasFossil = 'false';
-                    }
-                    
-                    // Voeg klik event toe
-                    digSite.addEventListener('click', function() {
-                        if (gameActive && !this.classList.contains('revealed')) {
-                            excavateSite(this);
-                        }
-                    });
-                    
-                    excavationGrid.appendChild(digSite);
-                }
-                
-                // Update voortgangsbalk
-                updateProgressBar();
-            }
-            
-            // Graaf op een locatie
-            function excavateSite(site) {
-                // Verschillende effecten op basis van gekozen gereedschap
-                let successChance;
-                
-                if (site.dataset.hasFossil === 'true') {
-                    if (currentTool === 'brush') {
-                        successChance = 0.9; // 90% kans op succes met borstel
-                    } else if (currentTool === 'shovel') {
-                        successChance = 0.7; // 70% kans op succes met schep
-                    } else if (currentTool === 'hammer') {
-                        successChance = 0.5; // 50% kans op succes met hamer
-                    } else if (currentTool === 'scanner') {
-                        // Scanner geeft hint maar graaft niet
-                        site.style.backgroundColor = '#ffeb3b';
-                        setTimeout(() => {
-                            if (!site.classList.contains('revealed')) {
-                                site.style.backgroundColor = '';
-                            }
-                        }, 1000);
-                        return;
-                    }
-                    
-                    // Bepaal of de opgraving succesvol is
-                    if (Math.random() < successChance) {
-                        // Succesvol fossiel gevonden
-                        site.classList.add('revealed');
-                        const fossil = site.querySelector('.fossil');
-                        fossil.style.opacity = '1';
-                        
-                        // Voeg punten toe en update statistieken
-                        const points = parseInt(fossil.dataset.points);
-                        score += points;
-                        found++;
-                        
-                        scoreDisplay.textContent = score;
-                        foundCount.textContent = found;
-                        
-                        // Toon ontdekking
-                        showDiscovery(fossil);
-                        
-                        // Animatie effect
-                        site.classList.add('bounce');
-                        setTimeout(() => {
-                            site.classList.remove('bounce');
-                        }, 500);
-                        
-                        // Update voortgangsbalk
-                        updateProgressBar();
-                        
-                        // Controleer of alle fossielen zijn gevonden
-                        if (found === totalFossils) {
-                            endGame(true);
-                        }
-                    } else {
-                        // Mislukte opgraving, fossiel beschadigd
-                        site.classList.add('revealed');
-                        site.style.backgroundColor = '#ffcdd2';
-                        site.innerHTML = '💔';
-                        site.style.display = 'flex';
-                        site.style.justifyContent = 'center';
-                        site.style.alignItems = 'center';
-                        site.style.fontSize = '2rem';
-                    }
-                } else {
-                    // Geen fossiel op deze locatie
-                    site.classList.add('revealed');
-                    site.style.backgroundColor = '#e6d7bf';
-                }
-            }
-            
-            // Toon ontdekking
-            function showDiscovery(fossil) {
-                discoveryImage.textContent = fossil.textContent;
-                discoveryName.textContent = fossil.dataset.name;
-                discoveryDescription.textContent = fossil.dataset.description;
-                discoveryEra.textContent = fossil.dataset.era;
-                discoveryAge.textContent = fossil.dataset.age;
-                
-                discoveryPanel.classList.add('active');
-            }
-            
-            // Start timer
-            function startTimer() {
-                timeLeft.textContent = timeRemaining;
-                
-                timer = setInterval(function() {
-                    timeRemaining--;
-                    timeLeft.textContent = timeRemaining;
-                    
-                    if (timeRemaining <= 10) {
-                        timeLeft.style.color = 'red';
-                    }
-                    
-                    if (timeRemaining <= 0) {
-                        endGame(false);
-                    }
-                }, 1000);
-            }
-            
-            // Update voortgangsbalk
-            function updateProgressBar() {
-                const percentage = (found / totalFossils) * 100;
-                progressBar.style.width = `${percentage}%`;
-            }
-            
-            // Einde spel
-            function endGame(success) {
-                clearInterval(timer);
-                gameActive = false;
-                
-                // Toon alle fossielen die niet zijn gevonden
-                const digSites = document.querySelectorAll('.dig-site');
-                digSites.forEach(site => {
-                    if (site.dataset.hasFossil === 'true' && !site.classList.contains('revealed')) {
-                        site.classList.add('revealed');
-                        const fossil = site.querySelector('.fossil');
-                        fossil.style.opacity = '0.5'; // Halftransparant om aan te geven dat ze gemist zijn
-                    }
-                });
-                
-                // Toon resultaat
-                let message;
-                if (success) {
-                    message = `Gefeliciteerd! Je hebt alle ${totalFossils} fossielen gevonden met een score van ${score} punten!`;
-                } else {
-                    message = `Tijd is op! Je hebt ${found} van de ${totalFossils} fossielen gevonden met een score van ${score} punten.`;
-                }
-                
-                setTimeout(() => {
-                    alert(message);
-                    startGameBtn.textContent = 'Start Opgraving';
-                    startGameBtn.disabled = false;
-                }, 500);
-            }
-            
-            // Reset spel
-            function resetGame() {
-                clearInterval(timer);
-                gameActive = false;
-                timeRemaining = difficulty === 'easy' ? 60 : (difficulty === 'medium' ? 45 : 30);
-                timeLeft.textContent = timeRemaining;
-                timeLeft.style.color = '';
-                startGameBtn.textContent = 'Start Opgraving';
-                startGameBtn.disabled = false;
-                discoveryPanel.classList.remove('active');
-                excavationGrid.innerHTML = '';
-            }
-        });
-    </script>
+
+    <footer id="app-footer" class="site-footer"></footer>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/shared.js"></script>
+    <script defer src="js/excavation.js"></script>
 </body>
-</html> 
+</html>

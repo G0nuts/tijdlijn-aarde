@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tijdmachine &amp; Denkspellen — Reis door de Tijd</title>
+    <meta name="description" content="Pak je rugzak voor een tijdreis, onderzoek Wat als-vragen, raad wat eerder bestond, ontmasker tijdreizigers en vergelijk echte dino-groottes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d5c63'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🦕%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav id="app-nav" class="site-nav" aria-label="Hoofdnavigatie"></nav>
+
+    <main class="page-container">
+        <div class="challenge-tabs" role="tablist" aria-label="Uitdagingen en spellen">
+            <button type="button" class="challenge-tab active" data-tab="survival" id="tab-btn-survival">🚀 Overlevingsspel</button>
+            <button type="button" class="challenge-tab" data-tab="whatif" id="tab-btn-whatif">🦋 "Wat als?"</button>
+            <button type="button" class="challenge-tab" data-tab="earlier" id="tab-btn-earlier">⚡ Wat was eerder?</button>
+            <button type="button" class="challenge-tab" data-tab="detective" id="tab-btn-detective">🕵️ Tijdreiziger</button>
+            <button type="button" class="challenge-tab" data-tab="size" id="tab-btn-size">📏 Grootte-vergelijker</button>
+        </div>
+
+        <!-- 1. Tijdreis-Overlevingsspel -->
+        <section id="panel-survival" class="surface-card challenge-panel">
+            <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.5rem;">
+                <h2 style="font-size:1.18rem; margin:0;">🚀 Tijdreis-Overlevingsspel: Pak je rugzak!</h2>
+                <span style="font-size:0.84rem; color:var(--text-muted);">Bekijk het dashboard en kies precies <strong>3 voorwerpen</strong>.</span>
+            </div>
+
+            <div class="milestone-pills" id="survival-dest-list" style="margin:0.45rem 0 0.5rem;"></div>
+
+            <div id="survival-dashboard"></div>
+
+            <h3 style="font-size:0.96rem; margin:0.55rem 0 0.15rem;">🎒 Kies 3 voorwerpen (<span id="backpack-count">0</span>/3 gekozen):</h3>
+            <div class="backpack-grid" id="backpack-grid"></div>
+
+            <div class="home-actions">
+                <button type="button" class="btn-accent" id="launch-timemachine-btn" disabled>🚀 Start Tijdmachine!</button>
+                <button type="button" class="btn-secondary btn-small" id="reset-backpack-btn">Leeg rugzak</button>
+            </div>
+
+            <div id="survival-result" style="margin-top:0.75rem;" hidden></div>
+        </section>
+
+        <!-- 2. "Wat als?"-Simulator -->
+        <section id="panel-whatif" class="surface-card challenge-panel" hidden>
+            <h2 style="font-size:1.18rem;">🦋 "Wat als?"-Simulator: Wetenschappelijk doordenken</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.45rem;">Kies een gedachte-experiment, doe eerst een voorspelling en ontdek het vlindereffect!</p>
+
+            <div class="milestone-pills" id="whatif-selector" style="margin-bottom:0.75rem;"></div>
+            <div id="whatif-stage"></div>
+        </section>
+
+        <!-- 3. "Wat was eerder?" -->
+        <section id="panel-earlier" class="surface-card challenge-panel" hidden>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+                <h2 style="margin:0; font-size:1.18rem;">⚡ Wat was eerder op Aarde?</h2>
+                <div style="display:flex; gap:0.55rem; align-items:center; font-size:0.86rem;">
+                    <span class="quiz-score-pill" id="earlier-streak">🔥 Reeks: 0</span>
+                    <span class="quiz-score-pill" id="earlier-progress">Duel 1 / 10</span>
+                </div>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.45rem;">Klik op het oudste ding (of druk <kbd class="keycap" style="background:var(--bg-inset); color:var(--text-main); border-color:var(--border-strong);">1</kbd> / <kbd class="keycap" style="background:var(--bg-inset); color:var(--text-main); border-color:var(--border-strong);">2</kbd> of pijltoetsen)!</p>
+
+            <div id="earlier-stage"></div>
+        </section>
+
+        <!-- 4. Ontmasker de Tijdreiziger -->
+        <section id="panel-detective" class="surface-card challenge-panel" hidden>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+                <h2 style="margin:0; font-size:1.18rem;">🕵️ Ontmasker de Tijdreiziger</h2>
+                <span class="quiz-score-pill" id="detective-progress">Scène 1 / 6</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.45rem;">In elk plaatje heeft één ding of dier de verkeerde tijdmachine gepakt. Klik de indringer aan!</p>
+
+            <div class="milestone-pills" id="detective-pills" style="margin-bottom:0.75rem;"></div>
+            <div id="detective-stage"></div>
+        </section>
+
+        <!-- 5. Grootte-vergelijker -->
+        <section id="panel-size" class="surface-card challenge-panel" hidden>
+            <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.5rem;">
+                <h2 style="font-size:1.18rem; margin:0;">📏 Hoe groot waren ze écht?</h2>
+                <span style="font-size:0.84rem; color:var(--text-muted);">De tekening rekent precies op echte schaal.</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.65rem; margin:0.45rem 0;">
+                <div>
+                    <strong style="font-size:0.86rem;">1. Kies een prehistorisch dier:</strong>
+                    <div class="milestone-pills" id="size-creature-pills" style="margin-top:0.25rem;"></div>
+                </div>
+                <div>
+                    <strong style="font-size:0.86rem;">2. Vergelijk met:</strong>
+                    <div class="milestone-pills" id="size-ref-pills" style="margin-top:0.25rem;"></div>
+                </div>
+            </div>
+
+            <div class="size-stage">
+                <svg id="size-compare-svg" viewBox="0 0 800 300" width="100%" role="img" aria-label="Grootte vergelijking op schaal"></svg>
+            </div>
+            <div id="size-fact-box" class="nl-callout"></div>
+        </section>
+    </main>
+
+    <footer id="app-footer" class="site-footer"></footer>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/shared.js"></script>
+    <script defer src="js/challenges.js"></script>
+</body>
+</html>

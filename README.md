@@ -1,50 +1,39 @@
-# Reis door de Tijd - Geologische Tijdperken
+# Reis door de Tijd — Geologische Tijdperken
 
-Een interactieve educatieve app over geologische tijdperken, speciaal ontworpen voor kinderen van ongeveer 11 jaar.
+Een interactieve, offline-bruikbare educatieve app over 4,6 miljard jaar aardgeschiedenis voor leerlingen van ongeveer 10–12 jaar (en voor klassikaal gebruik op het digibord).
 
-## Over deze app
+## Pagina's en leerfuncties
 
-Deze app is gemaakt om kinderen te helpen leren over de belangrijkste geologische tijdperken van de aarde:
-- **Kenozoïcum** (66 miljoen jaar geleden tot nu)
-- **Mesozoïcum** (252-66 miljoen jaar geleden)
-- **Paleozoïcum** (541-252 miljoen jaar geleden)
+1. **Hoofdpagina ([index.html](index.html)) — Ontdek de Tijdperken**
+   - Keuzeschakelaar tussen **Oud → Nieuw (Tijdreis)** en **Nieuw → Oud (Aardlagen-volgorde)**
+   - **Ondertussen in Nederland**: wat lag er tijdens elk tijdperk op de plek van jouw school (tropisch moeras op de evenaar, Krijtzee bij Maastricht, ijstijd-Doggerland)
+   - **Klikbaar woordenboek**: onderstreepte begrippen (zoals *fotosynthese*, *Pangea*, *angiospermen*, *stratigrafie*) tonen direct kindvriendelijke uitleg
+   - **Voorleesfunctie** (`speechSynthesis`) in het Nederlands
+   - **Verbeterde Quiz** met directe uitleg bij elk antwoord en automatische herkansing voor gemiste vragen
 
-De app bevat:
-- Interactieve tijdlijn
-- Informatieve pop-ups over elk tijdperk
-- Leuke weetjes over dinosaurussen en andere dieren
-- Een quiz om kennis te testen
-- Kindvriendelijke interface met animaties
+2. **Visuele Tijdlijn ([tijdlijn.html](tijdlijn.html)) — Voel de Diepe Tijd**
+   - **Verhaal-schaal**: geïllustreerde mijlpalen van 4,6 miljard jaar geleden tot vandaag
+   - **24-uurs Aardklok & 100-meter Voetbalveld**: interactieve schaalomzetter die laat zien dat mensen pas in de laatste 5,6 seconden (laatste 6,5 mm!) verschijnen
+   - **Échte Schaal (4600px Lange Scroll)**: voel fysiek hoe enorm het Precambrium (88%) duurt
 
-## Hoe te gebruiken
+3. **Virtuele Aardlagen-Opgraving ([opgravingen.html](opgravingen.html)) — Stratigrafie**
+   - Verticale dwarsdoorsnede door 5 aardlagen (van zacht ijstijdzand tot oerbasalt) en de klikbare **K-Pg Iridium-aslaag** van 66 miljoen jaar geleden
+   - Echte gereedschapkeuze tussen **Schep**, **Hamer**, **Borstel** en **Grondradar**
+   - **Fossiel-Detective Lab**: plaats opgegraven fossielen zelf terug in het juiste tijdperk (zonder tijdsdruk tijdens het lezen)
 
-1. Open `index.html` in een webbrowser
-2. Klik op de verschillende tijdperken om meer informatie te zien
-3. Gebruik de knoppen onderaan om:
-   - Een quiz te starten
-   - Leuke weetjes te bekijken
-   - Geluid aan/uit te zetten
+4. **Tijdmachine & Denkspellen ([uitdagingen.html](uitdagingen.html))**
+   - **Tijdreis-Overlevingsspel**: bekijk zuurstof, temperatuur, daglengte en ozonlaag en pak 3 voorwerpen om te overleven
+   - **"Wat als?"-Simulator**: voorspel en onderzoek het wetenschappelijke vlindereffect
+   - **Wat was eerder?**: intuïtiebrekers zoals *Haaien vs. Bomen* en *Piramides vs. Mammoeten*
+   - **Ontmasker de Tijdreiziger**: vind de chronologische indringer in elke tijdperkscène
+   - **Grootte-vergelijker**: vergelijk prehistorische dieren wiskundig op schaal met een kind, fiets, schoolbus of schoolgebouw
 
-## Afbeeldingen toevoegen
+## Klasmodus, Veldboek & Diploma
 
-Voor een nog betere ervaring kun je afbeeldingen toevoegen in de `images` map:
-- `kenozoicum.jpg` - Een afbeelding van het Kenozoïcum tijdperk
-- `mesozoicum.jpg` - Een afbeelding van het Mesozoïcum tijdperk
-- `paleozoicum.jpg` - Een afbeelding van het Paleozoïcum tijdperk
-
-## Uitbreidingsmogelijkheden
-
-Deze app kan verder worden uitgebreid met:
-- Meer gedetailleerde informatie over specifieke perioden binnen elk tijdperk
-- Geluidseffecten en achtergrondmuziek
-- Meer interactieve elementen zoals sleepbare dinosaurussen
-- Een tijdlijn die de evolutie van het leven laat zien
+- **Persoonlijk Paleo-Veldboek (`localStorage`)**: verzamelt verkende tijdperken, opgegraven fossielen en overleefde tijdreizen, met een **printbaar Veldwerk-Diploma**.
+- **Klasmodus**: vergroot tekst voor op het digibord en opent per tijdperk een discussievraag voor de klas.
+- **Geluidseffecten**: gesynthetiseerd via Web Audio API zonder externe audiobestanden.
 
 ## Technische details
 
-Deze app is gebouwd met:
-- HTML5
-- CSS3
-- JavaScript (vanilla, geen frameworks)
-
-Geen externe bibliotheken of internetverbinding nodig! 
+Gebouwd met pure **HTML5**, **CSS3** en **Vanilla JavaScript** (classic scripts onder `js/`, geen build-stap en geen backend nodig — werkt zowel direct vanaf schijf als via een lokale webserver).
