@@ -25,18 +25,80 @@
         <section class="timeline-controls-card">
             <strong style="font-size:0.95rem; color:var(--accent-teal-dark);">Kies een tijdschaal:</strong>
             <div class="scale-tabs" role="tablist" aria-label="Tijdlijn schaalmodi">
-                <button type="button" class="scale-tab-btn active" data-scale="story" id="tab-story">📖 Verhaal-schaal</button>
+                <button type="button" class="scale-tab-btn active" data-scale="truescale" id="tab-truescale">📏 Échte Schaal (Lange Scroll)</button>
+                <button type="button" class="scale-tab-btn" data-scale="story" id="tab-story">📖 Verhaal-schaal</button>
                 <button type="button" class="scale-tab-btn" data-scale="clock" id="tab-clock">🕰️ 24-uurs Aardklok &amp; ⚽ Voetbalveld</button>
-                <button type="button" class="scale-tab-btn" data-scale="truescale" id="tab-truescale">📏 Échte Schaal (Lange Scroll)</button>
             </div>
         </section>
 
-        <!-- Modus 1: Verhaal-schaal -->
-        <section id="view-story" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-story">
+        <!-- Modus 1: Échte Schaal (Standaard: 3 px = 1 mln jaar = 13.800 px!) -->
+        <section id="view-truescale" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-truescale">
+            <div class="true-scale-hud" id="true-scale-hud">
+                <div class="true-scale-stats">
+                    <div class="true-scale-stat">
+                        <span>Je bent nu op:</span>
+                        <strong id="hud-ma">4,60 miljard jaar geleden</strong>
+                    </div>
+                    <div class="true-scale-stat">
+                        <span>Tijdperk:</span>
+                        <strong id="hud-era">Precambrium</strong>
+                    </div>
+                    <div class="true-scale-stat">
+                        <span>Verstreken tijd:</span>
+                        <strong id="hud-pct">0,0%</strong>
+                    </div>
+                    <div class="true-scale-stat">
+                        <span>Schaal:</span>
+                        <strong id="hud-scale">3 px = 1 mln jaar</strong>
+                    </div>
+                </div>
+                <div class="true-scale-controls">
+                    <div class="true-scale-zoom-group" role="group" aria-label="Zoomniveau tijdschaal">
+                        <button type="button" class="zoom-chip" data-zoom="1.5">Compact</button>
+                        <button type="button" class="zoom-chip active" data-zoom="3">Standaard</button>
+                        <button type="button" class="zoom-chip" data-zoom="5">Mega</button>
+                    </div>
+                    <div class="true-scale-jump-group">
+                        <button type="button" class="btn-secondary btn-small" id="jump-prev-milestone" title="Vorige gebeurtenis">↑ Vorige</button>
+                        <button type="button" class="btn-accent btn-small" id="jump-next-milestone" title="Volgende gebeurtenis">Volgende ↓</button>
+                        <button type="button" class="btn-secondary btn-small" id="jump-top-truescale" title="Terug naar begin">↺ Begin</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="true-scale-intro">
+                <strong>Scroll helemaal naar beneden!</strong> Elke millimeter omlaag is een écht stuk aardgeschiedenis in precies de goede verhouding —
+                let op hoe enorm lang je door het lege Precambrium scrollt, en hoe piepklein het stukje van de dino's en mensen helemaal onderaan is!
+            </p>
+
+            <div class="true-scale-layout">
+                <div class="true-scale-main">
+                    <div class="true-scale-canvas" id="true-scale-canvas"></div>
+                    <div class="true-scale-finish" id="true-scale-finish"></div>
+                </div>
+                <aside class="true-scale-minimap-wrap" aria-label="Overzichtskaart van de hele tijdlijn">
+                    <div class="true-scale-minimap-title">Overzicht<br><span>(klik om te springen)</span></div>
+                    <div class="true-scale-minimap" id="true-scale-minimap"></div>
+                    <div class="true-scale-minimap-legend">
+                        <span class="mini-leg"><i style="background:#354f6e;"></i>Pre. 88%</span>
+                        <span class="mini-leg"><i style="background:#2f6f4e;"></i>Pal. 6%</span>
+                        <span class="mini-leg"><i style="background:#c85a32;"></i>Mes. 4%</span>
+                        <span class="mini-leg"><i style="background:#1d5c63;"></i>Ken. 1%</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Modus 2: Verhaal-schaal (met proportionele tussenruimtes) -->
+        <section id="view-story" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-story" hidden>
+            <p class="story-scale-intro">
+                <strong>Let op de afstanden!</strong> De ruimtes tussen de kaarten laten zien hoeveel miljoen jaar er steeds voorbij ging.
+                Het Precambrium duurt veel langer dan de tijd van de dino's en mensen samen.
+            </p>
             <div id="story-timeline-root" class="story-timeline"></div>
         </section>
 
-        <!-- Modus 2: 24-uurs Aardklok & 100m Voetbalveld -->
+        <!-- Modus 3: 24-uurs Aardklok & 100m Voetbalveld -->
         <section id="view-clock" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-clock" hidden>
             <div class="clock-layout">
                 <div class="clock-svg-box">
@@ -67,46 +129,20 @@
 
                         <div class="milestone-pills" id="clock-milestones"></div>
                     </div>
-
-                    <div class="football-box">
-                        <div class="football-head-row">
-                            <h3 class="m-0">⚽ Het 100-meter Voetbalveld</h3>
-                            <span class="football-sub-note">Ontstaan = <strong>0 m</strong> · Vandaag = <strong>100 m</strong></span>
-                        </div>
-                        <svg id="football-field-svg" viewBox="0 0 640 140" width="100%" role="img" aria-label="100 meter voetbalveld tijdschaal"></svg>
-                        <div class="football-readout-row">
-                            <span id="field-meters-readout" class="accent-teal-text">Positie: 99,99 m</span>
-                            <span id="field-detail-readout" class="accent-terracotta-text">Nog maar 6,5 millimeter vóór de doellijn!</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Modus 3: Échte Schaal (4600px Lange Scroll) -->
-        <section id="view-truescale" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-truescale" hidden>
-            <div class="true-scale-hud" id="true-scale-hud">
-                <div class="true-scale-stats">
-                    <div class="true-scale-stat">
-                        <span>Je bent nu op:</span>
-                        <strong id="hud-ma">4.600 miljoen jaar geleden</strong>
-                    </div>
-                    <div class="true-scale-stat">
-                        <span>Tijdperk:</span>
-                        <strong id="hud-era">Precambrium</strong>
-                    </div>
-                    <div class="true-scale-stat">
-                        <span>Verstreken tijd:</span>
-                        <strong id="hud-pct">0%</strong>
-                    </div>
-                </div>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                    <button type="button" class="btn-accent btn-small" id="jump-next-milestone">Spring volgende ↓</button>
-                    <button type="button" class="btn-secondary btn-small" id="jump-top-truescale">↑ Begin (4.600 mln)</button>
                 </div>
             </div>
 
-            <div class="true-scale-canvas" id="true-scale-canvas"></div>
+            <div class="football-box football-box-wide">
+                <div class="football-head-row">
+                    <h3 class="m-0">⚽ Het 100-meter Voetbalveld</h3>
+                    <span class="football-sub-note">Ontstaan = <strong>0 m</strong> · Vandaag = <strong>100 m</strong></span>
+                </div>
+                <svg id="football-field-svg" viewBox="0 0 920 656" width="100%" role="img" aria-label="100 bij 68 meter voetbalveld tijdschaal"></svg>
+                <div class="football-readout-row">
+                    <span id="field-meters-readout" class="accent-teal-text">Positie: 99,99 m</span>
+                    <span id="field-detail-readout" class="accent-terracotta-text">Nog maar 6,5 millimeter vóór de doellijn!</span>
+                </div>
+            </div>
         </section>
     </main>
 

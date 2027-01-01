@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tijdlijn-aarde-v3';
+const CACHE_NAME = 'tijdlijn-aarde-v7';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
