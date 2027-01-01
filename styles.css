@@ -2148,4 +2148,480 @@ body.klasmodus .era-card-grid {
     #veldboek-modal-title {
         display: none !important;
     }
+
+    body.printing-worksheet #veldboek-modal,
+    body.printing-worksheet #vb-panel-diploma,
+    body.printing-worksheet #printable-diploma,
+    body.printing-worksheet #printable-diploma * {
+        visibility: hidden !important;
+    }
+
+    body.printing-worksheet #printable-worksheet,
+    body.printing-worksheet #printable-worksheet * {
+        visibility: visible !important;
+    }
+
+    body.printing-worksheet #printable-worksheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #1a2530 !important;
+    }
+}
+
+/* ============================================================
+   Donkere modus (handmatige toggle + systeemvoorkeur)
+   ============================================================ */
+[data-theme="dark"] {
+    --bg-page: #111820;
+    --bg-surface: #192430;
+    --bg-surface-alt: #1f2d3b;
+    --bg-inset: #243445;
+    --border-soft: #2e4054;
+    --border-strong: #415972;
+
+    --text-main: #edf3f8;
+    --text-muted: #b0c2d4;
+    --text-inverse: #111820;
+
+    --accent-teal: #4db3bc;
+    --accent-teal-dark: #74cbd3;
+    --accent-teal-soft: #1a353c;
+
+    --accent-terracotta: #e37d56;
+    --accent-terracotta-dark: #f0a080;
+    --accent-terracotta-soft: #3a231c;
+
+    --accent-fern: #5fb886;
+    --accent-fern-soft: #1a3428;
+
+    --accent-ochre: #e3ad4e;
+    --accent-ochre-soft: #3a2e18;
+
+    --danger: #e46f66;
+    --danger-soft: #3c1f1e;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.52);
+}
+
+[data-theme="dark"] .site-nav {
+    background-color: #0d131a;
+}
+
+[data-theme="dark"] .site-nav .nav-links a,
+[data-theme="dark"] .site-nav .nav-brand,
+[data-theme="dark"] .site-nav .nav-util-btn {
+    color: #edf3f8;
+}
+
+[data-theme="dark"] .diploma-sheet {
+    background-color: #fffdf8;
+    color: #1a2530;
+}
+
+[data-theme="dark"] .diploma-sheet h3,
+[data-theme="dark"] .diploma-name {
+    color: #1a2530;
+}
+
+[data-theme="dark"] .size-stage {
+    background-color: #f6f2e8;
+}
+
+/* ============================================================
+   Hulpclasses & opschoning (tijdlijn, home, uitdagingen)
+   ============================================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.m-0 { margin: 0; }
+.mb-0 { margin-bottom: 0; }
+.mb-sm { margin-bottom: 0.4rem; }
+.accent-teal-text { color: var(--accent-teal); }
+.accent-terracotta-text { color: var(--accent-terracotta-dark); }
+
+.scrubber-label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.82rem;
+}
+
+.scrubber-scale-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: -0.1rem 0 0.4rem;
+}
+
+.football-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.2rem;
+}
+
+.football-sub-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.football-readout-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+    font-weight: 700;
+    font-size: 0.84rem;
+}
+
+.size-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.65rem;
+    margin: 0.45rem 0;
+}
+
+.size-label {
+    font-size: 0.86rem;
+}
+
+/* ============================================================
+   Breedtegraad-wereldbol "Waar lag Nederland?"
+   ============================================================ */
+.nl-callout-with-globe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+}
+
+.nl-callout-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.nl-globe-wrap {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    text-align: center;
+}
+
+.nl-globe-caption {
+    font-size: 0.68rem;
+    line-height: 1.15;
+    color: var(--text-muted);
+}
+
+/* Subperiod emblem voor Paleozoïcum & Kenozoïcum */
+.subperiod-emblem {
+    width: 100%;
+    height: 100%;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid transparent;
+}
+
+.subperiod-emblem svg {
+    width: 64px;
+    height: 64px;
+}
+
+/* ============================================================
+   Quiz filterbalk & voorleessnelheid
+   ============================================================ */
+.quiz-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+}
+
+.quiz-filter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.btn-speech-rate {
+    background: var(--bg-surface-alt);
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-speech-rate:hover,
+.btn-speech-rate[aria-pressed="true"] {
+    background: var(--accent-teal-soft);
+    border-color: var(--accent-teal);
+    color: var(--accent-teal-dark);
+}
+
+/* ============================================================
+   Doorzoekbaar Woordenboek & Back-up in Veldboek
+   ============================================================ */
+.glossary-search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+}
+
+.vb-search-input {
+    flex: 1;
+    padding: 0.58rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.94rem;
+}
+
+.vb-glossary-count {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.vb-glossary-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.65rem;
+    max-height: 52vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.vb-glossary-card {
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.85rem;
+}
+
+.vb-glossary-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.vb-glossary-card p {
+    font-size: 0.86rem;
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.vb-backup-box {
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem;
+}
+
+.vb-backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+}
+
+.vb-upload-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.vb-restore-area {
+    margin-top: 0.6rem;
+}
+
+.vb-restore-area textarea {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+}
+
+/* ============================================================
+   Printbaar Klaswerkblad (verborgen op scherm)
+   ============================================================ */
+.printable-worksheet {
+    display: none;
+}
+
+.worksheet-inner {
+    padding: 1.2rem;
+    font-family: var(--font-body);
+    color: #1a2530;
+}
+
+.worksheet-kicker {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #1d5c63;
+    margin-bottom: 0.25rem;
+}
+
+.worksheet-head h1 {
+    font-size: 1.55rem;
+    margin: 0 0 0.35rem;
+    color: #1a2530;
+}
+
+.worksheet-time,
+.worksheet-meta {
+    font-size: 0.92rem;
+    margin: 0.25rem 0;
+}
+
+.worksheet-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 1rem 0;
+    padding: 0.8rem 0;
+    border-top: 2px solid #c68b2c;
+    border-bottom: 1px solid #dfd5c2;
+}
+
+.worksheet-nl,
+.worksheet-question,
+.worksheet-draw {
+    margin-top: 0.85rem;
+}
+
+.worksheet-lines {
+    height: 1.9rem;
+    border-bottom: 1px dashed #7e8e9d;
+}
+
+.worksheet-draw-box {
+    height: 185px;
+    border: 2px dashed #7e8e9d;
+    border-radius: 10px;
+    margin-top: 0.45rem;
+}
+
+/* ============================================================
+   PWA installatieknop, iOS gids & offline indicator
+   ============================================================ */
+.pwa-install-btn {
+    background-color: var(--accent-ochre) !important;
+    color: #1a2530 !important;
+    border-color: var(--accent-ochre) !important;
+}
+
+.ios-install-content {
+    max-width: 440px;
+}
+
+.ios-install-steps {
+    padding-left: 1.2rem;
+    margin: 0.8rem 0 1.1rem;
+}
+
+.ios-install-steps li {
+    margin-bottom: 0.5rem;
+}
+
+.offline-indicator {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--accent-ochre);
+    color: #1a2530;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.78rem;
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+}
+
+.offline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1a2530;
+    animation: pulse-offline 1.6s infinite ease-in-out;
+}
+
+@keyframes pulse-offline {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+@media (max-width: 760px) {
+    .nl-callout-with-globe {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .glossary-search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ============================================================
+   Bewegingsvoorkeur respecteren (toegankelijkheid)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

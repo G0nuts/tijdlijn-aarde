@@ -581,6 +581,7 @@
                 </div>
             `;
             summaryModal.style.display = 'flex';
+            Shared.activateModalFocus(summaryModal);
         }
 
         // Event listeners voor UI
@@ -621,24 +622,29 @@
             startNewExpedition();
         });
 
-        closeSummaryBtn.addEventListener('click', () => {
-            summaryModal.style.display = 'none';
-        });
+        function closeSummaryModal() {
+            if (summaryModal.style.display !== 'none') {
+                summaryModal.style.display = 'none';
+                Shared.releaseModalFocus(summaryModal);
+            }
+        }
+
+        closeSummaryBtn.addEventListener('click', closeSummaryModal);
         summaryModal.addEventListener('click', (e) => {
-            if (e.target === summaryModal) summaryModal.style.display = 'none';
+            if (e.target === summaryModal) closeSummaryModal();
         });
         summaryRestartBtn.addEventListener('click', () => {
-            summaryModal.style.display = 'none';
+            closeSummaryModal();
             startNewExpedition();
         });
         summaryVeldboekBtn.addEventListener('click', () => {
-            summaryModal.style.display = 'none';
+            closeSummaryModal();
             Shared.openVeldboekModal();
         });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                summaryModal.style.display = 'none';
+                closeSummaryModal();
                 return;
             }
             if (Shared.isInputFocused(e) || e.ctrlKey || e.metaKey || e.altKey) return;

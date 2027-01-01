@@ -54,6 +54,7 @@
             nederland: {
                 titel: "Kilometers onder je schoenen",
                 breedtegraad: "Vlak bij de Zuidpool (op rondtrekkende oerplaten)",
+                latDeg: -65,
                 landschap: "Er was nog helemaal geen Nederland! Het alleroudste gesteente dat nu onder Nederland ligt, zat diep onder de grond verborgen in een oud oercontinent ver ten zuiden van de evenaar.",
                 sporenVandaag: "Je ziet er aan de oppervlakte niets van: dit oergesteente ligt 4 tot 8 kilometer diep onder onze voeten."
             },
@@ -89,10 +90,106 @@
             nederland: {
                 titel: "Limburg lag op de evenaar!",
                 breedtegraad: "0° (precies op de evenaar!)",
+                latDeg: 0,
                 landschap: "Ongeveer 300 miljoen jaar geleden (in het Carboon) was Nederland een snikheet, moerassig regenwoud met bomen van 40 meter hoog en reuzenlibellen.",
                 sporenVandaag: "Al die omgevallen moerasbomen werden diep onder het zand samengeperst tot steenkool. Daarom zaten er later kolenmijnen in Zuid-Limburg!"
             },
-            klasvraag: "Waarom vonden mijnwerkers in Limburg afdrukken van tropische varens diep onder de grond, terwijl het in Nederland nu helemaal niet tropisch is?"
+            klasvraag: "Waarom vonden mijnwerkers in Limburg afdrukken van tropische varens diep onder de grond, terwijl het in Nederland nu helemaal niet tropisch is?",
+            subperioden: [
+                {
+                    id: "cambrium",
+                    naam: "Cambrium",
+                    tijdTekst: "541 – 485 miljoen jaar geleden",
+                    startMa: 541,
+                    endMa: 485,
+                    ondertitel: "De grote explosie van leven in de oerzee",
+                    afbeelding: "images/cambrium.jpg",
+                    kleur: "#2f6f4e",
+                    icoonSvg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#e4f1ea"/><ellipse cx="32" cy="34" rx="14" ry="18" fill="#2f6f4e"/><path d="M18 28 H46 M19 35 H45 M21 42 H43" stroke="#e4f1ea" stroke-width="2.5"/></svg>`,
+                    samenvatting: "Tijdens de Cambrische Explosie verschenen in korte tijd bijna alle bekende diergroepen in zee — inclusief de eerste ogen, schilden en roofdieren!",
+                    gebeurtenissen: [
+                        "Bijna alle moderne dierstammen ontstonden in de warme oceanen.",
+                        "Trilobieten kregen de allereerste echte samengestelde ogen van mineraal kristal.",
+                        "Op het land groeide nog helemaal niets — alleen kale rotsen en woestijnzand."
+                    ],
+                    dieren: [
+                        "Trilobieten — gepantserde zeebodemkruipers",
+                        "Anomalocaris — het eerste grote toproofdier van de oceaan",
+                        "Hallucigenia — vreemd stekelig zeediertje op stelten"
+                    ],
+                    klimaat: "Warm en vochtig zonder ijskappen; alle complexe dieren leefden nog volledig onder water.",
+                    nederland: {
+                        titel: "Diep onder een zuidelijke oceaan",
+                        breedtegraad: "± 50° Zuiderbreedte (ver onder de evenaar)",
+                        latDeg: -50,
+                        landschap: "Het gesteente onder Nederland lag nog ver op het zuidelijk halfrond, diep onder een koude tot gematigde oerzee.",
+                        sporenVandaag: "Zwerfstenen in Drenthe bevatten soms Scandinavische trilobieten uit precies deze tijd."
+                    },
+                    klasvraag: "Waarom was het ontstaan van de allereerste ogen in het Cambrium zo'n enorme doorbraak voor roofdieren én prooidieren?"
+                },
+                {
+                    id: "carboon",
+                    naam: "Carboon",
+                    tijdTekst: "359 – 299 miljoen jaar geleden",
+                    startMa: 359,
+                    endMa: 299,
+                    ondertitel: "Tropische steenkoolbossen en reuzeninsecten",
+                    afbeelding: "images/carboon.jpg",
+                    kleur: "#235c3e",
+                    icoonSvg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#e4f1ea"/><path d="M32 50 V16 M32 24 L20 18 M32 24 L44 18 M32 32 L18 28 M32 32 L46 28 M32 40 L20 38 M32 40 L44 38" stroke="#235c3e" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+                    samenvatting: "Het hele woord 'Carboon' betekent steenkool! Enorme moerasbossen pompten zoveel zuurstof (35%!) de lucht in dat libellen zo groot als meeuwen werden.",
+                    gebeurtenissen: [
+                        "Enorme schub- en zegelbomen bedekten moerassige delta's.",
+                        "Zuurstof piekte op 35%, waardoor insecten en duizendpoten gigantisch groeiden.",
+                        "Omgevallen bomen vormden miljoenen tonnen turf en later steenkool."
+                    ],
+                    dieren: [
+                        "Meganeura — reuzenlibel met 70 cm spanwijdte",
+                        "Arthropleura — reuzenduizendpoot van wel 2,5 meter lang",
+                        "Vroege amfibieën en de allereerste reptielen"
+                    ],
+                    klimaat: "Snikheet en moerassig langs de evenaar, met extreem zuurstofrijke lucht.",
+                    nederland: {
+                        titel: "Tropisch oerwoud in Zuid-Limburg",
+                        breedtegraad: "0° (precies op de evenaar)",
+                        latDeg: 0,
+                        landschap: "Nederland was één groot klam regenwoud vol reuzenvarens en libellen.",
+                        sporenVandaag: "De voormalige steenkoolmijnen in Zuid-Limburg én het Groningse aardgas danken hun bestaan aan het Carboon!"
+                    },
+                    klasvraag: "Wat gebeurt er als je in een wereld met 35% zuurstof een lucifer afsteekt — waarom is dat zo gevaarlijk?"
+                },
+                {
+                    id: "perm",
+                    naam: "Perm",
+                    tijdTekst: "299 – 252 miljoen jaar geleden",
+                    startMa: 299,
+                    endMa: 252,
+                    ondertitel: "Supercontinent Pangea en het grote uitsterven",
+                    afbeelding: "images/perm.jpg",
+                    kleur: "#8c4e32",
+                    icoonSvg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fae9e2"/><path d="M12 44 Q28 14 48 42 Z" fill="#8c4e32"/><path d="M20 42 V28 M28 42 V22 M36 42 V28" stroke="#fae9e2" stroke-width="2.5"/></svg>`,
+                    samenvatting: "Alle continenten schoven samen tot Pangea. Aan het einde vond de grootste massa-extinctie ooit plaats door enorme vulkaanuitbarstingen in Siberië.",
+                    gebeurtenissen: [
+                        "Vorming van het supercontinent Pangea met droge woestijnen in het midden.",
+                        "Zoogdierachtige reptielen zoals Dimetrodon heersten op het land.",
+                        "Perm-Trias extinctie (252 mln jaar geleden): 95% van het zeeleven stierf uit."
+                    ],
+                    dieren: [
+                        "Dimetrodon — roofdier met groot rugzeil (géén dinosaurus!)",
+                        "Gorgonopsid — prehistorische sabeltand-jager lang vóór de katachtigen",
+                        "Lystrosaurus — stevige planteneter die de ramp wist te overleven"
+                    ],
+                    klimaat: "Steeds droger en warmer door uitgestrekte vulkanische gassen aan het einde van het Perm.",
+                    nederland: {
+                        titel: "Heet woestijnzand boven de steenkool",
+                        breedtegraad: "12° Noorderbreedte (woestijngordel)",
+                        latDeg: 12,
+                        landschap: "De groene moerassen droogden op en Nederland veranderde in een rode zandwoestijn en zoute binnenzee.",
+                        sporenVandaag: "Het aardgasveld bij Slochteren zit gevangen in zandsteen uit het Perm!"
+                    },
+                    klasvraag: "Waarom is een Dimetrodon met zijn rugzeil eigenlijk meer familie van jou dan van een Tyrannosaurus rex?"
+                }
+            ]
         },
         {
             id: "mesozoicum",
@@ -124,6 +221,7 @@
             nederland: {
                 titel: "Van hete zoutwoestijn tot tropische dinozee",
                 breedtegraad: "Van 20° naar 40° Noorderbreedte",
+                latDeg: 30,
                 landschap: "Nederland bewoog langzaam naar het noorden: eerst een droge woestijn (Trias), daarna ondiepe tropische zeeën (Jura en Krijt) vol schelpen en reuzenzeereptielen.",
                 sporenVandaag: "Zoutlagen in Twente, dino-voetsporen bij Winterswijk, Limburgse mergelgrotten en natuurlijk Mosasaurus 'Bèr' in Maastricht!"
             },
@@ -156,6 +254,7 @@
                     nederland: {
                         titel: "Zoutwoestijn & voetsporen bij Winterswijk",
                         breedtegraad: "20° Noorderbreedte (zoals nu de Sahara)",
+                        latDeg: 20,
                         landschap: "Nederland lag aan de rand van een hete binnenzee die steeds opdroogde, waardoor dikke lagen keukenzout achterbleven.",
                         sporenVandaag: "Het zout onder Hengelo en Veendam komt uit het Trias! In de steengroeve van Winterswijk zijn zelfs echte pootafdrukken van Trias-reptielen gevonden."
                     },
@@ -189,6 +288,7 @@
                     nederland: {
                         titel: "Een warme zee vol spiraalschelpen",
                         breedtegraad: "30° Noorderbreedte (zoals nu Marokko)",
+                        latDeg: 30,
                         landschap: "Nederland lag grotendeels onder een warme, ondiepe zee met kleine eilandjes, waar ammonieten en zeereptielen rondzwommen.",
                         sporenVandaag: "In Oost-Nederland (o.a. bij Winterswijk en in diepe aardlagen) zijn fossielen van zeedieren en spiraalvormige ammonieten teruggevonden."
                     },
@@ -222,6 +322,7 @@
                     nederland: {
                         titel: "Tropische zee bij Maastricht & de Mosasaurus",
                         breedtegraad: "40° Noorderbreedte (zoals nu Zuid-Spanje)",
+                        latDeg: 40,
                         landschap: "Zuid-Limburg lag onder een tropische, heldere zee waarin triljoenen piepkleine kalkalgjes naar de bodem zonken en een dikke laag mergel vormden.",
                         sporenVandaag: "Het witte Krijt in Zuid-Limburg (de Sint-Pietersberg!) gaf dit tijdperk zelfs zijn naam! In 1780 werd daar het fossiel van de beroemde Mosasaurus ontdekt."
                     },
@@ -259,10 +360,106 @@
             nederland: {
                 titel: "Doggerland, mammoeten & onze heuvels",
                 breedtegraad: "52° Noorderbreedte (waar we nu wonen)",
+                latDeg: 52,
                 landschap: "Tijdens de ijstijden was de Noordzee één grote ijzige steppe (Doggerland) waar je van Scheveningen naar Engeland kon lopen! Enorme gletsjers schoven zand en keien uit Scandinavië voor zich uit.",
                 sporenVandaag: "De Veluwe, de Utrechtse Heuvelrug en de hunebedkeien in Drenthe zijn door ijstijdgletsjers neergelegd. Noordzeevissers halen nog bijna elke week mammoetbotten in hun netten op!"
             },
-            klasvraag: "Hoe kan het dat je vanaf het strand bij Scheveningen tijdens de laatste ijstijd helemaal naar Engeland kon wandelen zonder natte voeten te krijgen?"
+            klasvraag: "Hoe kan het dat je vanaf het strand bij Scheveningen tijdens de laatste ijstijd helemaal naar Engeland kon wandelen zonder natte voeten te krijgen?",
+            subperioden: [
+                {
+                    id: "paleogeen",
+                    naam: "Paleogeen",
+                    tijdTekst: "66 – 23 miljoen jaar geleden",
+                    startMa: 66,
+                    endMa: 23,
+                    ondertitel: "Zoogdieren veroveren de aarde en de zee",
+                    afbeelding: "images/paleogeen.jpg",
+                    kleur: "#1d5c63",
+                    icoonSvg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#e3f0f1"/><ellipse cx="32" cy="36" rx="16" ry="10" fill="#1d5c63"/><circle cx="22" cy="28" r="5" fill="#1d5c63"/><circle cx="44" cy="34" r="4" fill="#e3f0f1"/></svg>`,
+                    samenvatting: "Direct na het uitsterven van de dino's grepen kleine zoogdieren hun kans. In korte tijd ontstonden de eerste walvissen, vleermuizen, paardjes en apen!",
+                    gebeurtenissen: [
+                        "Overlevende vogels en zoogdieren groeiden snel uit tot grote soorten.",
+                        "Zelfs de voorouders van walvissen liepen eerst op vier poten het water in.",
+                        "Het klimaat begon eerst broeierig warm en koelde later af, waardoor Antarctica bevroor."
+                    ],
+                    dieren: [
+                        "Eohippus — een oerpaardje zo groot als een vos",
+                        "Basilosaurus — een slangachtige vroege walvis",
+                        "Gastornis — een enorme loopvogel die niet kon vliegen"
+                    ],
+                    klimaat: "Eerst subtropisch met palmbomen tot ver in het noorden, later langzaam koeler.",
+                    nederland: {
+                        titel: "Haaien in een warme Noordzee",
+                        breedtegraad: "45° Noorderbreedte (zoals nu Zuid-Frankrijk)",
+                        latDeg: 45,
+                        landschap: "Nederland was meestal bedekt door een warme zee vol haaien en schelpdieren.",
+                        sporenVandaag: "Op de stranden van Zeeland (Cadzand en Nieuwvliet) vind je nog steeds miljoenen jaren oude haaientanden!"
+                    },
+                    klasvraag: "Hoe konden piepkleine zoogdieren zo snel groter worden nadat de dinosaurussen waren verdwenen?"
+                },
+                {
+                    id: "neogeen",
+                    naam: "Neogeen",
+                    tijdTekst: "23 – 2,6 miljoen jaar geleden",
+                    startMa: 23,
+                    endMa: 2.6,
+                    ondertitel: "Uitgestrekte grasvlakten, Megalodon en vroege mensachtigen",
+                    afbeelding: "images/neogeen.jpg",
+                    kleur: "#c68b2c",
+                    icoonSvg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fbf2de"/><path d="M16 44 L32 16 L48 44 Z" fill="#c68b2c"/><path d="M22 44 L32 26 L42 44 Z" fill="#fffdf8"/></svg>`,
+                    samenvatting: "Het werd koeler en droger, waardoor grote grasvlakten ontstonden. Dat was paradijselijk voor grazers zoals paarden en olifanten — en in zee zwom de reuzenhaai Megalodon!",
+                    gebeurtenissen: [
+                        "Botsende continenten duwden de Alpen en de Himalaya hoog de lucht in.",
+                        "Gras groeide overal op aarde en veranderde het menu van veel dieren.",
+                        "In Afrika liepen de eerste mensachtigen rechtop over de savanne."
+                    ],
+                    dieren: [
+                        "Megalodon — gigantische haai van wel 15–18 meter lang",
+                        "Australopithecus — een van de vroegste rechtoplopende mensachtigen",
+                        "Moderne paarden en vroege neushoorns op de steppe"
+                    ],
+                    klimaat: "Steeds koeler, met een echte ijskap op Antarctica en meer seizoenen.",
+                    nederland: {
+                        titel: "Bruinkoolmoerassen & oerzee",
+                        breedtegraad: "50° Noorderbreedte",
+                        latDeg: 50,
+                        landschap: "Zuid-Nederland was een groot rivierengebied met moerasbossen, terwijl het westen onder zee lag.",
+                        sporenVandaag: "In de groeven bij Winterswijk en in Limburg en Brabant zijn fossiele walviswervels en Megalodon-tanden ontdekt."
+                    },
+                    klasvraag: "Waarom was het ontstaan van gras zo belangrijk voor het ontstaan van grote kuddes dieren zoals paarden en bizons?"
+                },
+                {
+                    id: "kwartair",
+                    naam: "Kwartair",
+                    tijdTekst: "2,6 miljoen jaar geleden – heden",
+                    startMa: 2.6,
+                    endMa: 0,
+                    ondertitel: "IJstijden, mammoeten, Doggerland en wij!",
+                    afbeelding: "images/kwartair.jpg",
+                    kleur: "#2f6f4e",
+                    icoonSvg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#e4f1ea"/><path d="M14 44 L26 24 L36 38 L44 28 L52 44 Z" fill="#1d5c63"/><path d="M26 24 L31 32 H21 Z" fill="#fffdf8"/></svg>`,
+                    samenvatting: "De tijd waarin we zelf leven! Ijstijden en warmere perioden wisselden elkaar af, mammoeten trokken over de toendra en Homo sapiens verspreidde zich over de hele wereld.",
+                    gebeurtenissen: [
+                        "Dikke gletsjers bedekten tijdens ijstijden grote delen van Noord-Europa.",
+                        "Ongeveer 300.000 jaar geleden verscheen de moderne mens (Homo sapiens).",
+                        "De laatste ijstijd eindigde zo'n 11.700 jaar geleden en de Noordzee stroomde vol."
+                    ],
+                    dieren: [
+                        "Wolharige mammoet & wolharige neushoorn",
+                        "Sabeltandtijger & holenbeer",
+                        "Neanderthalers en moderne mensen (Homo sapiens)"
+                    ],
+                    klimaat: "Afwisselend ijskoude ijstijden en zachte tussenijstijden — en nu een snel opwarmend klimaat.",
+                    nederland: {
+                        titel: "Doggerland & de Veluwse stuwwallen",
+                        breedtegraad: "52° Noorderbreedte (precies hier!)",
+                        latDeg: 52,
+                        landschap: "Tijdens de ijstijden was de Noordzee droog (Doggerland). Gletsjers duwden zand en keien uit Scandinavië voor zich uit.",
+                        sporenVandaag: "De Veluwe, de Utrechtse Heuvelrug, hunebedkeien in Drenthe en opgeviste mammoetbotten uit de Noordzee!"
+                    },
+                    klasvraag: "Wat zou er met de kaart van Nederland gebeuren als er vandaag opnieuw een grote ijstijd begon?"
+                }
+            ]
         }
     ];
 
@@ -713,6 +910,45 @@
             detectiveHint: "Helemaal onderaan in het keiharde oerbasalt van Laag 5 — uit het allereerste begin van de aarde.",
             nlLink: "Dit soort oergesteente ligt bij ons kilometers diep onder de Nederlandse bodem.",
             punten: 65
+        },
+        {
+            id: "dimetrodon",
+            naam: "Dimetrodon-rugzeilstekel",
+            icoon: "🦎",
+            layerId: "paleozoicum",
+            juisteEraId: "paleozoicum",
+            eraLabel: "Paleozoïcum (Perm)",
+            ouderdom: "280 miljoen jaar oud",
+            beschrijving: "Een lang, dun ruggenbot uit het beroemde zeil op de rug van een Dimetrodon — handig om snel op te warmen in de zon!",
+            detectiveHint: "Deze kwam uit Laag 4: hij leefde in het Perm, nog vóórdat er één echte dinosaurus bestond.",
+            nlLink: "Tijdens het leven van Dimetrodon was Nederland een hete woestijn boven de latere Groningse gasbel.",
+            punten: 55
+        },
+        {
+            id: "dickinsonia",
+            naam: "Dickinsonia-afdruk",
+            icoon: "🫧",
+            layerId: "precambrium",
+            juisteEraId: "precambrium",
+            eraLabel: "Precambrium (Ediacarium)",
+            ouderdom: "558 miljoen jaar oud",
+            beschrijving: "Een geheimzinnige, geribbelde afdruk van een plat zeedier zonder mond, ogen of poten — een van de allereerste grotere dieren op aarde!",
+            detectiveHint: "Hij zat helemaal onderin Laag 5, nog ouder dan de eerste trilobieten!",
+            nlLink: "De Ediacara-fauna leefde toen het gesteente onder Nederland nog vlak bij de Zuidpool lag.",
+            punten: 70
+        },
+        {
+            id: "charnia",
+            naam: "Charnia-zeeveer",
+            icoon: "🪶",
+            layerId: "precambrium",
+            juisteEraId: "precambrium",
+            eraLabel: "Precambrium (Ediacarium)",
+            ouderdom: "560 miljoen jaar oud",
+            beschrijving: "Een bladvormig wezen dat op de diepe, donkere zeebodem vastzat. Omdat er geen zonlicht kwam, was het geen plant maar een oerdier!",
+            detectiveHint: "Diep in Laag 5 — uit de mysterieuze tijd vlak vóór de Cambrische Explosie.",
+            nlLink: "Vergelijkbare oude afdrukken zijn gevonden in Engeland en Rusland, ver onder onze jongere zandlagen.",
+            punten: 70
         }
     ];
 
@@ -1169,90 +1405,120 @@
     // 15 Quizvragen verdeeld over alle tijdperken (incl. Precambrium en Nederland)
     const QUIZ_QUESTIONS = [
         {
+            era: "precambrium",
+            niveau: "basis",
             vraag: "Hoeveel procent van de hele aardgeschiedenis duurt het Precambrium ongeveer?",
             opties: ["Ongeveer 20%", "Ongeveer 50%", "Bijna 88%"],
             juistAntwoord: 2,
             uitleg: "Het Precambrium duurde meer dan 4 miljard jaar (van 4.600 tot 541 miljoen jaar geleden) — bijna 88% van het hele bestaan van de aarde!"
         },
         {
+            era: "precambrium",
+            niveau: "uitdagend",
             vraag: "Welke piepkleine organismen zorgden 2,4 miljard jaar geleden voor zuurstof in onze lucht?",
             opties: ["Trilobieten", "Cyanobacteriën", "Bloeiende planten"],
             juistAntwoord: 1,
             uitleg: "Cyanobacteriën gebruikten als eersten fotosynthese en bliezen zuurstof de oceaan en de lucht in."
         },
         {
+            era: "paleozoicum",
+            niveau: "basis",
             vraag: "Waar lag Nederland ongeveer 300 miljoen jaar geleden (tijdens het Carboon), toen onze steenkool ontstond?",
             opties: ["Op de Noordpool", "Precies op de evenaar", "Onder het ijs van Antarctica"],
             juistAntwoord: 1,
             uitleg: "Nederland lag op de evenaar! De tropische moerasbossen die toen groeiden, werden later diep onder Zuid-Limburg samengeperst tot steenkool."
         },
         {
+            era: "paleozoicum",
+            niveau: "uitdagend",
             vraag: "Wat is het grootste misverstand over een Dimetrodon (met het grote rugzeil)?",
             opties: ["Dat hij onder water leefde", "Dat hij een dinosaurus was", "Dat hij een plant was"],
             juistAntwoord: 1,
             uitleg: "Dimetrodon leefde al in het Paleozoïcum, nog vóór de eerste dino's, en is eigenlijk dichter verwant aan zoogdieren dan aan dinosaurussen!"
         },
         {
+            era: "mesozoicum",
+            niveau: "basis",
             vraag: "In welk tijdperk leefden de niet-vogeldinosaurussen?",
             opties: ["Kenozoïcum", "Mesozoïcum", "Paleozoïcum"],
             juistAntwoord: 1,
             uitleg: "Het Mesozoïcum (252 tot 66 miljoen jaar geleden) bestaat uit Trias, Jura en Krijt en heet ook wel het Dinosaurustijdperk."
         },
         {
+            era: "mesozoicum",
+            niveau: "basis",
             vraag: "In welke volgorde kwamen de drie perioden van het Mesozoïcum (van oud naar nieuw)?",
             opties: ["Trias → Jura → Krijt", "Krijt → Jura → Trias", "Jura → Trias → Krijt"],
             juistAntwoord: 0,
             uitleg: "Het begon in het Trias (eerste kleine dino's), daarna het Jura (langnekdino's & eerste vogel) en als laatste het Krijt (T-Rex & bloemen)."
         },
         {
+            era: "mesozoicum",
+            niveau: "basis",
             vraag: "Hoe heette het ene grote supercontinent waar alle werelddelen tijdens het Trias aan elkaar zaten?",
             opties: ["Doggerland", "Pangea", "Gondwana"],
             juistAntwoord: 1,
             uitleg: "Pangea betekent letterlijk 'alle aarde' — in het Trias kon je dus van Amerika naar Europa en Afrika wandelen!"
         },
         {
+            era: "mesozoicum",
+            niveau: "uitdagend",
             vraag: "Welke bekende oervogel verscheen ongeveer 150 miljoen jaar geleden tijdens het Jura?",
             opties: ["Velociraptor", "Archaeopteryx", "Pteranodon"],
             juistAntwoord: 1,
             uitleg: "Archaeopteryx leefde in het Laat-Jura en had zowel veren als reptielentandjes en vleugelklauwtjes."
         },
         {
+            era: "mesozoicum",
+            niveau: "uitdagend",
             vraag: "Wat verscheen pas in het Krijt voor het eerst op aarde?",
             opties: ["Dinosaurussen", "Bloeiende planten (angiospermen)", "Trilobieten"],
             juistAntwoord: 1,
             uitleg: "Bloeiende planten én bijen verschenen pas in het Krijt! Daarvoor waren alle bossen groen zonder bloemen."
         },
         {
+            era: "mesozoicum",
+            niveau: "basis",
             vraag: "Welk beroemd zeereptiel zwom 68 miljoen jaar geleden in de tropische zee over Zuid-Limburg?",
             opties: ["Mosasaurus", "Triceratops", "Trilobiet"],
             juistAntwoord: 0,
             uitleg: "De Mosasaurus! Zijn eerste beroemde fossiel werd ontdekt bij Maastricht en hij is zelfs vernoemd naar de rivier de Maas."
         },
         {
+            era: "mesozoicum",
+            niveau: "uitdagend",
             vraag: "Wat bewijst de dunne, donkere aslaag vol iridium van 66 miljoen jaar geleden tussen de aardlagen?",
             opties: ["Een mega-meteorietinslag aan het einde van het Krijt", "Dat mensen toen al vuur maakten", "Dat de ijstijd begon"],
             juistAntwoord: 0,
             uitleg: "Iridium komt bijna alleen van meteorieten. Onder die dunne aslaag liggen dino-fossielen; erboven niet meer!"
         },
         {
+            era: "paleozoicum",
+            niveau: "uitdagend",
             vraag: "Volgens de stratigrafie (wet van superpositie): waar vind je in ongestoorde aardlagen meestal de OUDSTE fossielen?",
             opties: ["Helemaal bovenaan", "Helemaal diep onderaan", "Overal even oud"],
             juistAntwoord: 1,
             uitleg: "Nieuwe modder en zand stapelen zich steeds bovenop oudere lagen. Wat dieper ligt is dus meestal ouder!"
         },
         {
+            era: "kenozoicum",
+            niveau: "basis",
             vraag: "Hoe zag de Noordzee eruit tijdens de laatste ijstijden in het Kenozoïcum?",
             opties: ["Het was droog toendraland (Doggerland)", "Het was kokende lava", "Het lag op de evenaar"],
             juistAntwoord: 0,
             uitleg: "Omdat zoveel zeewater vastzat in dikke gletsjers, lag de Noordzee droog als Doggerland — het leefgebied van mammoeten!"
         },
         {
+            era: "mesozoicum",
+            niveau: "basis",
             vraag: "Hoe groot was een echte Velociraptor ongeveer?",
             opties: ["Zo groot als een schoolbus", "Zo groot als een kalkoen (met veren!)", "Zo groot als een olifant"],
             juistAntwoord: 1,
             uitleg: "In de bioscoop lijkt hij enorm, maar een echte Velociraptor was maar zo'n halve meter hoog (ongeveer zo groot als een kalkoen) en bedekt met veren."
         },
         {
+            era: "kenozoicum",
+            niveau: "uitdagend",
             vraag: "Als de hele 4,6 miljard jaar van de aarde 1 dag van 24 uur zou zijn, wanneer verschijnen mensen (Homo sapiens) dan?",
             opties: ["Rond 12:00 uur 's middags", "Om 18:00 uur 's avonds", "In de allerlaatste 5,6 seconden vóór middernacht!"],
             juistAntwoord: 2,

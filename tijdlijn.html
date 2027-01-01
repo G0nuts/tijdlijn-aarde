@@ -8,7 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d5c63'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🦕%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#1d5c63">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Tijdlijn">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,12 +32,12 @@
         </section>
 
         <!-- Modus 1: Verhaal-schaal -->
-        <section id="view-story" class="timeline-mode-panel">
+        <section id="view-story" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-story">
             <div id="story-timeline-root" class="story-timeline"></div>
         </section>
 
         <!-- Modus 2: 24-uurs Aardklok & 100m Voetbalveld -->
-        <section id="view-clock" class="timeline-mode-panel" hidden>
+        <section id="view-clock" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-clock" hidden>
             <div class="clock-layout">
                 <div class="clock-svg-box">
                     <h3>🕰️ De 24-uurs Aardklok</h3>
@@ -48,23 +55,28 @@
                         <h3 id="clock-event-title">👣 Opkomst van de Mensheid</h3>
                         <p id="clock-event-desc" style="margin-bottom:0.35rem; font-size:0.86rem;"></p>
 
-                        <label for="time-scrubber" style="font-weight:700; display:block; margin-bottom:0.2rem; font-size:0.82rem;">
-                            Schuif door 4,6 miljard jaar (links = oerbegin, rechts = heden):
+                        <label for="time-scrubber" class="scrubber-label">
+                            Schuif door 4,6 miljard jaar (rechts ingezoomd op de laatste 100 mln jaar):
                         </label>
-                        <input type="range" id="time-scrubber" class="time-slider" min="0" max="4600" step="1" value="4599">
+                        <input type="range" id="time-scrubber" class="time-slider" min="0" max="1000" step="1" value="999">
+                        <div class="scrubber-scale-hint">
+                            <span>4.600 mln</span>
+                            <span>← Zoom vanaf 100 mln →</span>
+                            <span>Nu (0,3 mln = mens!)</span>
+                        </div>
 
                         <div class="milestone-pills" id="clock-milestones"></div>
                     </div>
 
                     <div class="football-box">
-                        <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.4rem; margin-bottom:0.2rem;">
-                            <h3 style="margin:0;">⚽ Het 100-meter Voetbalveld</h3>
-                            <span style="font-size:0.78rem; color: var(--text-muted);">Ontstaan = <strong>0 m</strong> · Vandaag = <strong>100 m</strong></span>
+                        <div class="football-head-row">
+                            <h3 class="m-0">⚽ Het 100-meter Voetbalveld</h3>
+                            <span class="football-sub-note">Ontstaan = <strong>0 m</strong> · Vandaag = <strong>100 m</strong></span>
                         </div>
                         <svg id="football-field-svg" viewBox="0 0 640 140" width="100%" role="img" aria-label="100 meter voetbalveld tijdschaal"></svg>
-                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem; margin-top:0.2rem; font-weight:700; font-size:0.84rem;">
-                            <span id="field-meters-readout" class="text-[var(--accent-teal)]" style="color:var(--accent-teal);">Positie: 99,99 m</span>
-                            <span id="field-detail-readout" style="color:var(--accent-terracotta-dark);">Nog maar 6,5 millimeter vóór de doellijn!</span>
+                        <div class="football-readout-row">
+                            <span id="field-meters-readout" class="accent-teal-text">Positie: 99,99 m</span>
+                            <span id="field-detail-readout" class="accent-terracotta-text">Nog maar 6,5 millimeter vóór de doellijn!</span>
                         </div>
                     </div>
                 </div>
@@ -72,7 +84,7 @@
         </section>
 
         <!-- Modus 3: Échte Schaal (4600px Lange Scroll) -->
-        <section id="view-truescale" class="timeline-mode-panel" hidden>
+        <section id="view-truescale" class="timeline-mode-panel" role="tabpanel" aria-labelledby="tab-truescale" hidden>
             <div class="true-scale-hud" id="true-scale-hud">
                 <div class="true-scale-stats">
                     <div class="true-scale-stat">

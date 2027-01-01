@@ -222,12 +222,30 @@
             }
         }
 
+        // Niet-lineaire tijdschuifbalk: 0..780 = 4600..100 Ma, 780..1000 = 100..0 Ma (fijne zoom voor dino's & mens!)
+        function sliderToMa(val) {
+            const v = Math.max(0, Math.min(1000, Number(val)));
+            if (v <= 780) {
+                return 4600 - (v / 780) * 4500;
+            }
+            const raw = 100 - ((v - 780) / 220) * 100;
+            return raw < 0.05 ? 0 : Math.round(raw * 10) / 10;
+        }
+
+        function maToSlider(ma) {
+            const clamped = Math.max(0, Math.min(4600, Number(ma)));
+            if (clamped >= 100) {
+                return Math.round(((4600 - clamped) / 4500) * 780);
+            }
+            return Math.round(780 + ((100 - clamped) / 100) * 220);
+        }
+
         function selectClockMilestone(ma, customTitle, customDesc) {
             selectedClockMa = ma;
-            timeScrubber.value = String(Math.round(4600 - ma));
+            timeScrubber.value = String(maToSlider(ma));
 
             // Vind dichtstbijzijnde mijlpaal als er geen custom tekst is
-            const matched = DATA.TIMELINE_EVENTS.find(e => Math.abs(e.ma - ma) < 0.05);
+            const matched = DATA.TIMELINE_EVENTS.find(e => Math.abs(e.ma - ma) < (ma <= 5 ? 0.45 : 2));
             if (customTitle) {
                 clockEventTitle.textContent = customTitle;
                 clockEventDesc.innerHTML = Shared.renderRichText(customDesc);
@@ -279,7 +297,7 @@
             });
 
             timeScrubber.addEventListener('input', () => {
-                const ma = 4600 - Number(timeScrubber.value);
+                const ma = sliderToMa(timeScrubber.value);
                 selectClockMilestone(ma);
             });
 
@@ -388,9 +406,12 @@
         // ------------------------------------------
         // Schakelen tussen schalen
         // ------------------------------------------
+        const scaleTablist = document.querySelector('.scale-tabs');
+
         function switchScale(scale) {
             activeScale = scale;
-            tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.scale === scale));
+            const activeBtn = Array.from(tabBtns).find(b => b.dataset.scale === scale);
+            Shared.syncTablistState(scaleTablist, '.scale-tab-btn', activeBtn);
             viewStory.hidden = scale !== 'story';
             viewClock.hidden = scale !== 'clock';
             viewTrueScale.hidden = scale !== 'truescale';
@@ -399,6 +420,8 @@
             }
             Shared.playSound('click');
         }
+
+        Shared.initTablist(scaleTablist, '.scale-tab-btn', (btn) => `view-${btn.dataset.scale}`, (btn) => switchScale(btn.dataset.scale));
 
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => switchScale(btn.dataset.scale));

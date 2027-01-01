@@ -8,7 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d5c63'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🦕%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#1d5c63">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Tijdlijn">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,6 +50,8 @@
             <div class="modal-header-actions">
                 <span id="popup-time-badge" class="nav-badge"></span>
                 <button type="button" class="btn-speech" id="info-speech-btn">🔊 Lees voor</button>
+                <button type="button" class="btn-speech-rate" aria-pressed="false" title="Voorleessnelheid wisselen">⚡ 1×</button>
+                <button type="button" class="btn-secondary btn-small" id="info-worksheet-btn">📄 Werkblad</button>
             </div>
             <div id="popup-content"></div>
         </div>
@@ -58,6 +67,7 @@
             <div class="home-actions">
                 <button type="button" class="btn-primary" id="next-fact-btn">Volgend weetje →</button>
                 <button type="button" class="btn-speech" id="fact-speech-btn">🔊 Lees voor</button>
+                <button type="button" class="btn-speech-rate" aria-pressed="false" title="Voorleessnelheid wisselen">⚡ 1×</button>
             </div>
         </div>
     </div>
@@ -68,6 +78,26 @@
             <button type="button" class="close-button" data-close-popup="quiz-popup" aria-label="Sluit quiz">&times;</button>
             <h2 id="quiz-modal-title">🧠 Geologie-Quiz</h2>
             <div id="quiz-container">
+                <div class="quiz-filter-bar">
+                    <label class="quiz-filter-label">
+                        Tijdperk:
+                        <select id="quiz-era-filter" class="diff-select">
+                            <option value="all">Alle tijdperken</option>
+                            <option value="precambrium">Precambrium</option>
+                            <option value="paleozoicum">Paleozoïcum</option>
+                            <option value="mesozoicum">Mesozoïcum</option>
+                            <option value="kenozoicum">Kenozoïcum</option>
+                        </select>
+                    </label>
+                    <label class="quiz-filter-label">
+                        Niveau:
+                        <select id="quiz-level-filter" class="diff-select">
+                            <option value="all">Alle niveaus</option>
+                            <option value="basis">Basis</option>
+                            <option value="uitdagend">Uitdagend</option>
+                        </select>
+                    </label>
+                </div>
                 <div class="quiz-top-meta">
                     <span id="quiz-progress">Vraag 1 van 15</span>
                     <span id="quiz-score" class="quiz-score-pill">Score: 0 punten</span>
@@ -81,6 +111,7 @@
                 <div class="home-actions">
                     <button type="button" class="btn-accent" id="submit-answer">Controleer Antwoord</button>
                     <button type="button" class="btn-speech" id="quiz-speech-btn">🔊 Lees vraag voor</button>
+                    <button type="button" class="btn-speech-rate" aria-pressed="false" title="Voorleessnelheid wisselen">⚡ 1×</button>
                 </div>
             </div>
         </div>

@@ -40,8 +40,13 @@
         const submitAnswerBtn = document.getElementById('submit-answer');
         const quizSpeechBtn = document.getElementById('quiz-speech-btn');
 
+        const quizEraFilter = document.getElementById('quiz-era-filter');
+        const quizLevelFilter = document.getElementById('quiz-level-filter');
+        const infoWorksheetBtn = document.getElementById('info-worksheet-btn');
+
         let currentOrder = 'old-to-new';
         let currentInfoSpeechText = '';
+        let currentEraObject = null;
         let currentFactIndex = 0;
 
         // Zoek tijdperk of subperiode op ID
@@ -72,12 +77,16 @@
                 const subHtml = subperiods.length
                     ? `
                         <div class="subperiods-strip">
-                            <h3 class="subperiods-title">De 3 perioden binnen het Mesozoïcum (${currentOrder === 'old-to-new' ? 'oud → nieuw' : 'jong → oud'})</h3>
+                            <h3 class="subperiods-title">De ${subperiods.length} perioden binnen het ${Shared.escapeHtml(era.naam)} (${currentOrder === 'old-to-new' ? 'oud → nieuw' : 'jong → oud'})</h3>
                             <div class="subperiods-grid">
-                                ${subperiods.map(sub => `
+                                ${subperiods.map(sub => {
+                                    const mediaContent = sub.afbeelding
+                                        ? `<img src="${sub.afbeelding}" alt="3D-illustratie van het ${Shared.escapeHtml(sub.naam)}" loading="lazy" decoding="async">`
+                                        : `<div class="subperiod-emblem" style="background:${Shared.escapeHtml(sub.kleur)}18; border-color:${Shared.escapeHtml(sub.kleur)}44;">${sub.icoonSvg || ''}</div>`;
+                                    return `
                                     <article class="subperiod-card" id="${sub.id}">
                                         <div class="subperiod-media">
-                                            <img src="${sub.afbeelding}" alt="3D-illustratie van het ${Shared.escapeHtml(sub.naam)}" loading="lazy" decoding="async">
+                                            ${mediaContent}
                                             <span class="subperiod-time-pill">${Shared.escapeHtml(sub.tijdTekst)}</span>
                                         </div>
                                         <div class="subperiod-body">
@@ -86,7 +95,8 @@
                                             <button type="button" class="btn-secondary btn-small info-button" data-era="${sub.id}">Meer weten over ${Shared.escapeHtml(sub.naam)}</button>
                                         </div>
                                     </article>
-                                `).join('')}
+                                `;
+                                }).join('')}
                             </div>
                         </div>
                     `
@@ -106,9 +116,12 @@
                                 <p class="era-subtitle">${Shared.escapeHtml(era.ondertitel)}</p>
                                 <p>${Shared.renderRichText(era.samenvatting)}</p>
 
-                                <div class="nl-callout">
-                                    <strong>🇳🇱 Ondertussen in Nederland: ${Shared.escapeHtml(era.nederland.titel)}</strong>
-                                    ${Shared.renderRichText(era.nederland.landschap)}
+                                <div class="nl-callout nl-callout-with-globe">
+                                    <div class="nl-callout-text">
+                                        <strong>🇳🇱 Ondertussen in Nederland: ${Shared.escapeHtml(era.nederland.titel)}</strong>
+                                        ${Shared.renderRichText(era.nederland.landschap)}
+                                    </div>
+                                    ${Shared.renderLatitudeGlobe(era.nederland.latDeg, era.nederland.breedtegraad)}
                                 </div>
 
                                 <div class="klasvraag-box" id="klasvraag-${era.id}">
@@ -119,6 +132,7 @@
                                 <div class="era-actions">
                                     <button type="button" class="btn-primary info-button" data-era="${era.id}">📖 Meer weten &amp; Dieren</button>
                                     <button type="button" class="btn-secondary btn-small toggle-klasvraag-btn" data-target="klasvraag-${era.id}">💬 Klasvraag</button>
+                                    <button type="button" class="btn-secondary btn-small worksheet-btn" data-era="${era.id}">📄 Werkblad</button>
                                 </div>
                             </div>
                         </div>
@@ -158,12 +172,19 @@
                     box.classList.toggle('revealed');
                     Shared.playSound('click');
                 }
+                return;
+            }
+            const wsBtn = e.target.closest('.worksheet-btn');
+            if (wsBtn) {
+                const era = findEraById(wsBtn.dataset.era);
+                if (era) Shared.printWorksheet(era);
             }
         });
 
         function openEraModal(eraId) {
             const era = findEraById(eraId);
             if (!era) return;
+            currentEraObject = era;
 
             Shared.stopSpeaking();
             popupTitle.textContent = `${era.naam} — ${era.ondertitel}`;
@@ -194,10 +215,13 @@
                     <p>${Shared.renderRichText(era.klimaat)}</p>
                 </div>
 
-                <div class="nl-callout modal-section">
-                    <strong>🇳🇱 Ondertussen in Nederland (${Shared.escapeHtml(era.nederland.breedtegraad)})</strong>
-                    <p style="margin-bottom:0.4rem;">${Shared.renderRichText(era.nederland.landschap)}</p>
-                    <p style="margin-bottom:0;"><em>Sporen vandaag:</em> ${Shared.renderRichText(era.nederland.sporenVandaag)}</p>
+                <div class="nl-callout nl-callout-with-globe modal-section">
+                    <div class="nl-callout-text">
+                        <strong>🇳🇱 Ondertussen in Nederland (${Shared.escapeHtml(era.nederland.breedtegraad)})</strong>
+                        <p class="mb-sm">${Shared.renderRichText(era.nederland.landschap)}</p>
+                        <p class="mb-0"><em>Sporen vandaag:</em> ${Shared.renderRichText(era.nederland.sporenVandaag)}</p>
+                    </div>
+                    ${Shared.renderLatitudeGlobe(era.nederland.latDeg, era.nederland.breedtegraad)}
                 </div>
 
                 <div class="klasvraag-box revealed">
@@ -219,6 +243,7 @@
             ].join(' ');
 
             infoPopup.style.display = 'flex';
+            Shared.activateModalFocus(infoPopup);
             Shared.playSound('pop');
             Shared.recordDiscovery('era', era.id);
         }
@@ -226,6 +251,12 @@
         infoSpeechBtn.addEventListener('click', () => {
             Shared.speakText(currentInfoSpeechText, infoSpeechBtn);
         });
+
+        if (infoWorksheetBtn) {
+            infoWorksheetBtn.addEventListener('click', () => {
+                if (currentEraObject) Shared.printWorksheet(currentEraObject);
+            });
+        }
 
         // Leuke Weetjes modal
         function showFactAtIndex(idx) {
@@ -241,6 +272,7 @@
             const startIdx = Math.floor(Math.random() * DATA.FUN_FACTS.length);
             showFactAtIndex(startIdx);
             factsPopup.style.display = 'flex';
+            Shared.activateModalFocus(factsPopup);
             Shared.playSound('pop');
         });
 
@@ -266,10 +298,24 @@
             firstTryCorrect: 0
         };
 
+        function getFilteredQuizDeck() {
+            const eraVal = quizEraFilter ? quizEraFilter.value : 'all';
+            const levelVal = quizLevelFilter ? quizLevelFilter.value : 'all';
+            const filtered = DATA.QUIZ_QUESTIONS.filter(q => {
+                const matchEra = eraVal === 'all' || q.era === eraVal;
+                const matchLevel = levelVal === 'all' || q.niveau === levelVal;
+                return matchEra && matchLevel;
+            });
+            return filtered.length ? filtered : [...DATA.QUIZ_QUESTIONS];
+        }
+
         function startQuiz() {
             Shared.stopSpeaking();
+            const deck = getFilteredQuizDeck();
             quizState = {
-                deck: [...DATA.QUIZ_QUESTIONS],
+                deck: [...deck],
+                totalInitial: deck.length,
+                isFullQuiz: deck.length === DATA.QUIZ_QUESTIONS.length,
                 missedQuestions: [],
                 isRetryRound: false,
                 index: 0,
@@ -280,13 +326,12 @@
             };
             renderQuizQuestion();
             quizPopup.style.display = 'flex';
-            const popupBody = quizPopup.querySelector('.popup-content');
-            if (popupBody) {
-                popupBody.setAttribute('tabindex', '-1');
-                popupBody.focus();
-            }
+            Shared.activateModalFocus(quizPopup);
             Shared.playSound('pop');
         }
+
+        if (quizEraFilter) quizEraFilter.addEventListener('change', startQuiz);
+        if (quizLevelFilter) quizLevelFilter.addEventListener('change', startQuiz);
 
         function renderQuizQuestion() {
             const q = quizState.deck[quizState.index];
@@ -323,13 +368,14 @@
             quizOptionsEl.innerHTML = '';
             quizSpeechBtn.hidden = true;
 
-            const total = DATA.QUIZ_QUESTIONS.length;
+            const total = quizState.totalInitial || DATA.QUIZ_QUESTIONS.length;
             quizQuestionEl.textContent = `Je had ${quizState.firstTryCorrect} van de ${total} vragen meteen in één keer goed!`;
 
+            const ratio = total > 0 ? quizState.firstTryCorrect / total : 0;
             let boodschap = 'Mooi speurwerk! Lees de kaartjes gerust nog eens door en probeer opnieuw.';
-            if (quizState.firstTryCorrect >= 13) {
+            if (ratio >= 0.85) {
                 boodschap = 'Wat een topprestatie! Jij kent de aardgeschiedenis als een echte paleontoloog!';
-            } else if (quizState.firstTryCorrect >= 9) {
+            } else if (ratio >= 0.6) {
                 boodschap = 'Heel sterk gedaan! Je weet al ontzettend veel over de tijdperken en Nederland.';
             }
 
@@ -338,10 +384,12 @@
             quizFeedbackEl.innerHTML = `${boodschap} (Inclusief herkansingen haalde je <strong>${quizState.score} punten</strong>.)`;
             submitAnswerBtn.textContent = '🔄 Opnieuw spelen';
 
-            Shared.recordDiscovery('quiz', null, {
-                score: quizState.score,
-                correct: quizState.firstTryCorrect
-            });
+            if (quizState.isFullQuiz) {
+                Shared.recordDiscovery('quiz', null, {
+                    score: quizState.score,
+                    correct: quizState.firstTryCorrect
+                });
+            }
             Shared.playSound('discover');
         }
 
@@ -441,9 +489,11 @@
 
         // Sluit alle modals op knop, achtergrondklik of Escape
         function closeAllHomePopups() {
+            const wasOpen = [infoPopup, factsPopup, quizPopup].find(p => p.style.display === 'flex');
             infoPopup.style.display = 'none';
             factsPopup.style.display = 'none';
             quizPopup.style.display = 'none';
+            if (wasOpen) Shared.releaseModalFocus(wasOpen);
             Shared.stopSpeaking();
         }
 

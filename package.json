@@ -1,0 +1,15 @@
+{
+  "name": "tijdlijn-aarde",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check sw.js && node --check js/challenges.js && node --check js/data.js && node --check js/excavation.js && node --check js/home.js && node --check js/shared.js && node --check js/timeline.js",
+    "lint": "node --check server.js && node --check sw.js && node --check js/challenges.js && node --check js/data.js && node --check js/excavation.js && node --check js/home.js && node --check js/shared.js && node --check js/timeline.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -20,15 +20,20 @@
             size: document.getElementById('panel-size')
         };
 
+        const challengeTablist = document.querySelector('.challenge-tabs');
+
         function switchTab(tabName) {
             if (!panels[tabName]) tabName = 'survival';
             Shared.stopSpeaking();
-            tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+            const activeBtn = Array.from(tabBtns).find(b => b.dataset.tab === tabName);
+            Shared.syncTablistState(challengeTablist, '.challenge-tab', activeBtn);
             Object.entries(panels).forEach(([k, el]) => {
                 el.hidden = k !== tabName;
             });
             Shared.playSound('click');
         }
+
+        Shared.initTablist(challengeTablist, '.challenge-tab', (btn) => `panel-${btn.dataset.tab}`, (btn) => switchTab(btn.dataset.tab));
 
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -519,14 +524,36 @@
                 </button>
             `).join('');
 
-            sizeRefPills.innerHTML = DATA.SIZE_REFERENCES.map(r => `
-                <button type="button" class="milestone-pill ${r.id === activeRefId ? 'active' : ''}" data-rf="${r.id}">
+            const refButtonsHtml = DATA.SIZE_REFERENCES.map(r => `
+                <button type="button" class="milestone-pill ${`ref:${r.id}` === activeRefId || r.id === activeRefId ? 'active' : ''}" data-rf="ref:${r.id}">
                     ${Shared.escapeHtml(r.naam)}
                 </button>
             `).join('');
 
-            const cr = DATA.SIZE_CREATURES.find(c => c.id === activeCreatureId);
-            const rf = DATA.SIZE_REFERENCES.find(r => r.id === activeRefId);
+            const vsCreaturesHtml = DATA.SIZE_CREATURES.map(c => `
+                <button type="button" class="milestone-pill ${`cr:${c.id}` === activeRefId ? 'active' : ''}" data-rf="cr:${c.id}">
+                    🆚 ${Shared.escapeHtml(c.naam.split('(')[0].trim())}
+                </button>
+            `).join('');
+
+            sizeRefPills.innerHTML = `${refButtonsHtml}${vsCreaturesHtml}`;
+
+            const cr = DATA.SIZE_CREATURES.find(c => c.id === activeCreatureId) || DATA.SIZE_CREATURES[0];
+            let rf;
+            let rfColor = '#1d5c63';
+            let isCreatureVsCreature = false;
+            if (String(activeRefId).startsWith('cr:')) {
+                const targetId = activeRefId.slice(3);
+                const other = DATA.SIZE_CREATURES.find(c => c.id === targetId);
+                if (other) {
+                    rf = other;
+                    rfColor = other.kleur;
+                    isCreatureVsCreature = true;
+                }
+            } else {
+                const targetId = String(activeRefId).startsWith('ref:') ? activeRefId.slice(4) : activeRefId;
+                rf = DATA.SIZE_REFERENCES.find(r => r.id === targetId) || DATA.SIZE_REFERENCES[0];
+            }
 
             const groundY = 242;
             const gapM = Math.max(0.8, Math.max(cr.lengteM, rf.lengteM) * 0.14);
@@ -549,9 +576,9 @@
             sizeSvg.innerHTML = `
                 <line x1="20" y1="${groundY}" x2="780" y2="${groundY}" stroke="#7e6c50" stroke-width="3"/>
                 <g transform="translate(${refX.toFixed(1)}, ${refY.toFixed(1)}) scale(${(refW / 100).toFixed(4)}, ${(refH / 100).toFixed(4)})">
-                    ${silhouetteMarkup(rf.svgType, '#1d5c63')}
+                    ${silhouetteMarkup(rf.svgType, rfColor)}
                 </g>
-                <text x="${(refX + refW / 2).toFixed(1)}" y="${groundY + 24}" text-anchor="middle" font-size="13" font-weight="800" fill="#1d5c63">
+                <text x="${(refX + refW / 2).toFixed(1)}" y="${groundY + 24}" text-anchor="middle" font-size="13" font-weight="800" fill="${rfColor}">
                     ${Shared.escapeHtml(rf.naam)} (${rf.hoogteM.toString().replace('.', ',')} m hoog · ${rf.lengteM.toString().replace('.', ',')} m lang)
                 </text>
 
@@ -563,9 +590,14 @@
                 </text>
             `;
 
+            const ratioLen = (cr.lengteM / rf.lengteM).toFixed(1).replace('.', ',');
+            const compareNote = isCreatureVsCreature
+                ? `<br><strong>Vergelijking:</strong> ${Shared.escapeHtml(cr.naam.split('(')[0].trim())} is ongeveer <strong>${ratioLen}×</strong> zo lang als ${Shared.escapeHtml(rf.naam.split('(')[0].trim())}!`
+                : '';
+
             sizeFactBox.innerHTML = `
                 <strong>📏 ${Shared.escapeHtml(cr.naam)} (${Shared.escapeHtml(cr.tijdperk)})</strong>
-                ${Shared.renderRichText(cr.feitje)}
+                ${Shared.renderRichText(cr.feitje)}${compareNote}
             `;
         }
 
